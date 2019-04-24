@@ -1,3 +1,5 @@
+_**This page is obsolete - under construction!**_
+
 The following plugins provide integration of [qTranslate-X](https://wordpress.org/plugins/qtranslate-x/ "plugin qTranslate-X") with other popular plugins:
 
 *   [ACF qTranslate](https://wordpress.org/plugins/acf-qtranslate/) for [Advanced Custom Fields](https://wordpress.org/plugins/advanced-custom-fields/), [[GitHub](https://github.com/funkjedi/acf-qtranslate)].
