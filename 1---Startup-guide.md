@@ -1,5 +1,3 @@
-<div class="entry-content">
-
 _A Startup Wizard will be added to the plugin soon enough, but while it is not yet there, it is very important to read this document through to avoid many possible problems and misunderstandings._
 
 If your site previously used some other multilingual plugin, then please read the [migration instructions](https://qtranslatexteam.wordpress.com/2015/02/24/migration-from-other-multilingual-plugins/ "Migration from other multilingual plugins: step-by-step instructions").
