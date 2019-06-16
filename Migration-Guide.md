@@ -18,7 +18,7 @@ Unless mentioned otherwise, each step is mandatory or strongly recommended.
 12.  Select item “**Import settings from** …” for the plugin you were using until now (like mqTranslate, or qTranslate Plus, for example). Make sure to choose “Import …” and not “Export …”. Those two items are close to each other on the screen and a mistake will cause you to restore the backup and to start over.
 13.  Click “**Save Changes**“.
 14.  At this point, both, front-end and admin side, should be working without errors, but may lack some functionality, which will be recovered after conversion of database and adjusting CSS. Please, test it all through, and troubleshoot all the errors, before going further. For example, if you get a **blank screen at the front-end**, then read #16 and [troubleshooting instructions](https://qtranslatexteam.wordpress.com/troubleshooting/ "Troubleshooting") to resolve any issue before continuing to the next step. If you migrated from **qTranslate**, you will almost surely need to adjust CSS as it is mentioned in #17, and turn on option “[**Compatibility Functions**](https://qtranslatexteam.wordpress.com/faq/#CompatibilityFunctions "Option ")“. In case you have migrated from **mqTranslate**, “Compatibility Functions” is automatically enabled by default, as the most common case. You may turn it off manually, if your setup does not require it. If your theme or other plugins use direct calls to one of former qTranslate functions, you may encounter a problem like the one, which was resolved on [this support thread](https://wordpress.org/support/topic/migration-from-mqtranslate-fatal-error-in-code-snippets-plugin), if “Compatibility Functions” is off.
-15.  **Converting the database**. As of version 3.1, qTranslate-X includes a new method to separate languages in the localized values. Every newly saved localized value will use it by default. Preexistent previously localized values will continue to be correctly handled even if they do not use this new method. They will be converted one by one if they are modified in the future. [Read more](https://qtranslatexteam.wordpress.com/2015/02/25/options-convert-database/ "Options “Convert Database”").  
+15.  **Converting the database**. As of version 3.1, qTranslate-X includes a new method to separate languages in the localized values. Every newly saved localized value will use it by default. Preexistent previously localized values will continue to be correctly handled even if they do not use this new method. They will be converted one by one if they are modified in the future. [Read more](./#convert-database "Options “Convert Database”").  
     qTranslate-X includes a conversion tool that allows you to convert your whole database to the new separator format. This is not mandatory, unless you observe broken layout at front pages, otherwise we strongly recommend to run such a conversion only if you are an experienced user. Furthermore, we do not recommend running this tool on very large databases as PHP execution time limit might prevent the process to complete. If you still need to run it and it could not finish within PHP time limit, ask for help.
 16.  If you get “**Fatal error**” like ‘Plugin could not be activated because it triggered a fatal error.’ Look in the message, it probably complains about one of the functions name of which starts from prefix ‘qtrans_’, which means that your theme or other plugins, make direct calls to internal functions of former plugin qTranslate, and those functions are no longer available. If so, then you need to turn on option “Compatibility Functions”, mentioned in #14\. What if you cannot do it, because plugin is not active and cannot be activated? This should be fairly rare case, which happens only for poorly developed themes or plugins, but you can do the following.
     *   Deactivate all plugins.
@@ -34,3 +34,21 @@ If you still encounter a problem after migration, please review some most common
 
 *   **mqTranslate**‘s users may need to read about [browser redirection rules](https://qtranslatexteam.wordpress.com/browser-redirection-based-on-language/ "Browser re-direction based on language") as some of the rules are different from what they got accustomed under mqTranslate. Most of it also applicable to other qTranslate forks as well as to the original qTranslate.
 *   [Issue with Translated Alt Tag Breaking Page Layout](https://wordpress.org/support/topic/issue-with-translated-alt-tag-breaking-page-layout)
+
+### [](convert-database) Options “Convert Database”
+
+As of version 3.1, qTranslate-X includes a new method to separate languages in the localized values, referred as “square-bracket-only encoding”, as opposite to dual-style encoding legacy qTranslate format. Every newly saved localized value will use it by default. Preexistent, previously localized values will continue to be correctly handled even if they do not use this new method. They will be converted one by one if they are modified in the future.
+
+Set of options “Convert Database” allows to convert the majority of the database values between the new square-bracket-only format and legacy dual-style encoding format.
+
+Below is the list of database fields affected (in format ‘table.field’):
+
+*   posts.post_title
+*   posts.post_content
+*   posts.post_excerpt
+*   options.option_value
+*   postmeta.meta_value (as of version 3.2)
+
+Custom values of 3rd party plugins stored in non-standard places are not converted by this procedures, but manual adjustments will work fine.
+
+Running this tool on very large databases may not work as PHP execution time limit might prevent the process to complete. It may help to run the same procedure multiple times, since the part which is already done will be passed quicker.
