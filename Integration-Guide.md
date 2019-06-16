@@ -1,23 +1,23 @@
-This guide assumes that the reader is already familiar with the way of how [qTranslate-X](https://qtranslatexteam.wordpress.com/about/) works and with general purpose of this plugin, otherwise it is recommended to first read pages like [Startup Guide](https://qtranslatexteam.wordpress.com/startup-guide/), [FAQ](https://qtranslatexteam.wordpress.com/faq/), general [plugin description](https://wordpress.org/plugins/qtranslate-x/), and to have at least one site already successfully running under qTranslate-X.
+This guide assumes that the reader is already familiar with the way of how [qTranslate-XT](Home) works and with general purpose of this plugin, otherwise it is recommended to first read pages like [Startup Guide](Startup-Guide), [FAQ](FAQ), general [plugin description](https://wordpress.org/plugins/qtranslate-x/), and to have at least one site already successfully running under qTranslate-XT.
 
-Plugin [qTranslate-X](https://qtranslatexteam.wordpress.com/about/ "Plugin qTranslate-X") is designed to be configurable to support arbitrary themes and plugins. We are currently working to design and to improve the 3rd-party integration  framework and any [suggestion](https://qtranslatexteam.wordpress.com/contact-us/ "Contact Us") is very welcome. The integration framework took its alpha-shape in the [version 3.4](https://qtranslatexteam.wordpress.com/2015/05/15/release-notes-3-4/ "Release Notes for version 3.4"), and we plan to maintain the integration interface to be backward compatible from now on.
+Plugin [qTranslate-XT](Home) is designed to be configurable to support arbitrary themes and plugins. We are currently working to design and to improve the 3rd-party integration  framework and any [suggestion](https://github.com/qtranslate/qtranslate-xt/issues) is very welcome.
 
 What is described below is implemented starting from version 3.4 or the latest version of qTranslate-X, available from [GitHub](https://github.com/qTranslate/qtranslate-xt).
 
-If you wish to add some translatable fields for custom plugins or themes, follow the steps below to create a [JSON-encoded configuration file](https://github.com/qtranslate/qtranslate-xt/wiki/JSON-Configuration). Once you got it working, do not forget to send your file to the plugin authors, to include it into their distribution. You may also ask the plugin authors to review these notes and to create an applicable configuration file. In many simple cases, all a developer would need to do is to set class “i18n-multilingual” on the fields that need to be multilingual.
+If you wish to add some translatable fields for custom plugins or themes, follow the steps below to create a [JSON-encoded configuration file](JSON-Configuration). Once you got it working, do not forget to send your file to the plugin authors, to include it into their distribution. You may also ask the plugin authors to review these notes and to create an applicable configuration file. In many simple cases, all a developer would need to do is to set class “i18n-multilingual” on the fields that need to be multilingual.
 
 ### What does the integration mean?
 
-1.  Any localization plugin needs to know which text fields are designed to be [multilingual](https://github.com/qtranslate/qtranslate-xt/wiki/Multilingual-Fields "Multilingual Fields"). In case of qTranslate-X, it means to store multilingual text values for such fields and to provide an admin interface to edit multilingual values in a user-friendly way. Hence, the first task of integration is to provide the information about which fields are desired to be multilingual.
+1.  Any localization plugin needs to know which text fields are designed to be [multilingual](Multilingual-Fields "Multilingual Fields"). In case of qTranslate-X, it means to store multilingual text values for such fields and to provide an admin interface to edit multilingual values in a user-friendly way. Hence, the first task of integration is to provide the information about which fields are desired to be multilingual.
 2.  The second task is to “translate” multilingual fields at frontend, which means that a text in currently active viewer language is extracted from each multilingual value to be displayed at frontend.
 
 To _integrate_ a plugin or theme with qTranslate-X means to provide relevant information for these two tasks.
 
-Below is the description of how integration can be done. There are a few [integrating plugins](https://qtranslatexteam.wordpress.com/integrated/ "Integrated plugins") which already implement some of the methods described. It may be useful to look at their code, and to use them as a starting point for your own plugin if necessary.
+Below is the description of how integration can be done. There are a few [integrating plugins](Integrated-plugins) which already implement some of the methods described. It may be useful to look at their code, and to use them as a starting point for your own plugin if necessary.
 
 ### Configuration is loaded from a collection of JSON-encoded files.
 
-Configuration page `"/wp-admin/options-general.php?page=qtranslate-x#integration"` provides options “Configuration Files” and “Custom Configuration”, which load configuration for qTranslate-X from file [i18n-config.json](https://github.com/qTranslate/qtranslate-xt/blob/master/i18n-config.json "Default configuration file for qTranslate-X") distributed with the plugin, and/or from 3rd-party files in [JSON-encoded format](https://github.com/qtranslate/qtranslate-xt/wiki/JSON-Configuration). Other plugins and themes may include file `i18n-config.json` in the root folder of their distribution for qTranslate-X to pick it up and to load on a plugin activation or on a theme switch.
+Configuration page `"/wp-admin/options-general.php?page=qtranslate-x#integration"` provides options “Configuration Files” and “Custom Configuration”, which load configuration for qTranslate-X from file [i18n-config.json](https://github.com/qTranslate/qtranslate-xt/blob/master/i18n-config.json "Default configuration file for qTranslate-X") distributed with the plugin, and/or from 3rd-party files in [JSON-encoded format](JSON-Configuration). Other plugins and themes may include file `i18n-config.json` in the root folder of their distribution for qTranslate-X to pick it up and to load on a plugin activation or on a theme switch.
 
 The following places are searched for `i18n-config.json` files on a plugin activation or on a switch of the theme (in the order of priority):
 
@@ -39,13 +39,13 @@ The order of files listed in option “Configuration Files” matters, since eac
 
 In the majority of cases, a configuration file is the only thing that one needs in order to integrate a 3rd-party plugin or theme. A user may prepare such a file by oneself. Looking through the examples of [existent configuration files](https://github.com/qTranslate/qtranslate-xt/tree/master/i18n-config "Examples of configuration files") may help a lot.
 
-If a more advanced PHP coding is needed to implement sophisticated additional filters and features, then creating a [separate integrating plugin](https://qtranslatexteam.wordpress.com/interface/ "Guide to writing an integrating plugin") is the only way. For example, in order to integrate plugin [WooCommerce](https://wordpress.org/plugins/woocommerce/) one needs to save the language in which an order was made in order to use the same language in communication e-mails with a customer later. This cannot be done in a general way through a simple configuration file, and therefore an integrating plugin has been created: [WooCommerce & qTranslate-X](https://wordpress.org/plugins/woocommerce-qtranslate-x).
+If a more advanced PHP coding is needed to implement sophisticated additional filters and features, then creating a [separate integrating plugin](Developer-interface "Guide to writing an integrating plugin") is the only way. For example, in order to integrate plugin [WooCommerce](https://wordpress.org/plugins/woocommerce/) one needs to save the language in which an order was made in order to use the same language in communication e-mails with a customer later. This cannot be done in a general way through a simple configuration file, and therefore an integrating plugin has been created: [WooCommerce & qTranslate-X](https://wordpress.org/plugins/woocommerce-qtranslate-x). This legacy plugin has now been merged as an internal module in qTranslate-XT.
 
 ### How to designate the fields to be multilingual?
 
 There is a number of ways to declare multilingual fields:
 
-1.  [JSON-encoded files](https://github.com/qtranslate/qtranslate-xt/wiki/JSON-Configuration) listed in option “Configuration Files” or JSON code provided in option “Custom Configuration” is the most flexible and general way.
+1.  [JSON-encoded files](JSON-Configuration) listed in option “Configuration Files” or JSON code provided in option “Custom Configuration” is the most flexible and general way.
 2.  Attribute “class” of a field can be set to one of the following reserved names:
     *   `i18n-multilingual` — for multilingual input fields like `<input>` or `<textarea>` encoded with square-bracket `[:]` style.
     *   `i18n-multilingual-curly` — for multilingual input fields encoded with curly-bracket `{:}` style. Sometimes square bracket encoding interferes with and gets affected by WordPress shortcodes, which also use square brackets `[]` for their syntax. Then curly bracket encoding style may serve the need. It is equivalent to attribute `"encode":"{"` in JSON-encoded configuration.
@@ -53,30 +53,30 @@ There is a number of ways to declare multilingual fields:
     *   `i18n-multilingual-term` — input field is processed as a term name, which is handled differently from normal input field by the underneath framework. It is equivalent to attribute `"encode":"term"` in JSON-encoded configuration.
     *   `i18n-multilingual-slug` — input field is processed as a slug name. An additional PHP coding is required to handle this kind of multilingual encoding. It is equivalent to attribute `"encode":"slug"` in JSON-encoded configuration.
 
-    Providing these class names makes the same effect as listing the fields in [JSON-encoded files](https://github.com/qtranslate/qtranslate-xt/wiki/JSON-Configuration).
+    Providing these class names makes the same effect as listing the fields in [JSON-encoded files](JSON-Configuration).
 
 3.  The values of “id” and “class” attributes provided in options grouped under “Custom Fields” will be searched in HTML elements to make them multilingual on all admin pages accessed through `/wp-admin/post.php` page. These provide a lot of opportunities, but they do not cover all possible cases. What if we need to assign a field to be translatable on other than `/wp-admin/post.php` page? What if a field with the same “id” is translatable on one page and is regular field on another page? However, this method, implemented earlier, still works and is sometimes helpful for simple enough sites.
 4.  A developer may choose to provide configuration programmatically through filters [‘i18n_admin_config’](https://github.com/qTranslate/qtranslate-xt/blob/master/admin/qtx_admin.php#L187 "Filter 'i18n_admin_config'") and [‘i18n_front_config’](https://github.com/qTranslate/qtranslate-xt/blob/master/qtranslate_frontend.php#L19 "Filter 'i18n_front_config'"), which allow to adjust ‘admin-config’ and ‘front-config’ branches of the configuration respectively. Look up their documentation in the [source code](https://github.com/qTranslate/qtranslate-xt).
-5.  As a last resort, one may enter raw [multilingual value](https://github.com/qtranslate/qtranslate-xt/wiki/Multilingual-Fields "Multilingual Fields") in any text field manually. The frontend may show it translated if an applicable filter happened to be on the way.
+5.  As a last resort, one may enter raw [multilingual value](Multilingual-fields "Multilingual fields") in any text field manually. The frontend may show it translated if an applicable filter happened to be on the way.
 
 ### How to translate multilingual fields at frontend?
 
 Once multilingual field is declared and a multilingual value is stored in the field using one of the methods described above, the frontend may still show the raw multilingual value as is without translation. There are a few ways to make multilingual field to be displayed translated.
 
 1.  Use WordPress translation function `__()`. A multilingual text gets translated whenever it is passed through the standard WordPress [translation](https://codex.wordpress.org/Function_Reference/translate) function `__()`.
-2.  Use WordPress filters. Many themes and plugins pass a value through  a call to “`apply_filters('filter_name',$text);`“. Once you find out which filter is in effect, you may list its name in configuration option “Custom Filters”, or in token ‘filters’ of ‘front-config’ branch of [JSON-encoded configuration](https://github.com/qtranslate/qtranslate-xt/wiki/JSON-Configuration#the-syntax-of-front-config-branch "Syntax of front-config branch").
-3.  A developer may use one of the [designated interface](https://qtranslatexteam.wordpress.com/interface/ "Designated interface functions and filters") filters to pass a value through in order to get it translated. This method is applicable to both front- and admin-end.
+2.  Use WordPress filters. Many themes and plugins pass a value through  a call to “`apply_filters('filter_name',$text);`“. Once you find out which filter is in effect, you may list its name in configuration option “Custom Filters”, or in token ‘filters’ of ‘front-config’ branch of [JSON-encoded configuration](JSON-Configuration#the-syntax-of-front-config-branch "Syntax of front-config branch").
+3.  A developer may use one of the [designated interface](Developer-Interface "Designated interface functions and filters") filters to pass a value through in order to get it translated. This method is applicable to both front- and admin-end.
 
 A number of commonly used filters are always enabled by default. For example, filter ‘the_content’ is applied on the whole content of a page or post. If there is some multilingual text in the content, it will get translated then. There are many more filters enabled by default, which you may look up in the code or in [i18n-config.json](https://github.com/qTranslate/qtranslate-xt/blob/master/i18n-config.json) default configuration. Those filters make the majority of themes and plugins to work without an additional coding or configuration, but there are a lot of special cases as well.
 
 ### Need additional javascript functionality?
 
 It is easy enough to inject your own additional integrating java script with configuration tokens ‘js-conf’ and ‘js-exec’.  
-Read [Guide for Custom Java Scripts](https://qtranslatexteam.wordpress.com/java-scripts/) for more information.
+Read [Guide for Custom Java Scripts](Custom-Javascript) for more information.
 
 ### When JSON-encoded configuration is not enough.
 
-If JSON-encode configuration cannot satisfy all your needs, then an additional integrating plugin or a child theme may be developed to facilitate whatever extra complex functionality is needed. Read [PHP Developer Guide](https://qtranslatexteam.wordpress.com/interface/ "Writing an integrating plugin") for more information.
+If JSON-encode configuration cannot satisfy all your needs, then an additional integrating plugin or a child theme may be developed to facilitate whatever extra complex functionality is needed. Read [PHP Developer Guide](Developer-Interface "Writing an integrating plugin") for more information.
 
 ### Help wanted!
 
