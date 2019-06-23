@@ -2,7 +2,7 @@ WordPress stores all the site content in a database, which, in a simple way, can
 
 A field content is retrieved from the database by WordPress framework to be shown in a specific place on a webpage as theme or plugins design it.
 
-In [qTranslate-XT](Home "Plugin qTranslate-X"), one can declare a field to be “multilingual” or “translatable”, which means that such a field now contains multilingual information. To store multilingual information, qTranslate-XT uses language tags like `[:en]`, `{:en}` or `<!--:en-->`. For example, multilingual field value may look like this:
+In [[qTranslate-XT|Home]], one can declare a field to be “multilingual” or “translatable”, which means that such a field now contains multilingual information. To store multilingual information, qTranslate-XT uses language tags like `[:en]`, `{:en}` or `<!--:en-->`. For example, multilingual field value may look like this:
 
 <pre>[:en]English Text[:xx]Other language Text[:]</pre>
 
@@ -14,7 +14,7 @@ or like this
 
 <pre><!--:en-->English Text<!--:--><!--:xx-->Other language Text Text<!--:--></pre>
 
-The latter encoding from the original [qTranslate](https://wordpress.org/plugins/qtranslate/ "Original plugin qTranslate") plugin is now considered obsolete, but still works. Two-letter abbreviation ‘xx’ is a language code, which is assigned to each enabled language at the initial qTranslate-X [setup time](Startup-Guide "Startup Guide").
+The latter encoding from the original [qTranslate](https://wordpress.org/plugins/qtranslate/ "Original plugin qTranslate") plugin is now considered obsolete, but still works. Two-letter abbreviation ‘xx’ is a language code, which is assigned to each enabled language at the initial qTranslate-XT [[setup time|Startup-Guide]].
 
 Note that a closing tag `[:]` placed right before the opening tag is redundant, and gets ignored. For example, the following encoding is equivalent to the example above:
 
@@ -25,7 +25,7 @@ You may also embed language-neutral text in-between the language-specific conten
 <pre><html-language-neutral-text>[:en]English Text[:]<html-language-neutral-text>[:xx]Other language Text[:]<html-language-neutral-text>
 </pre>
 
-Note that ending tags `[:]` are [generally necessary](FAQ#is--necessary-at-the-end-of-multilingual-string) and you should always use them when entering ML values manually.
+Note that ending tags `[:]` are [[generally necessary|FAQ#is--necessary-at-the-end-of-multilingual-string]] and you should always use them when entering ML values manually.
 
 To see the raw multilingual values encoded with language tags, one may set option “Editor Mode” to value “Editor Raw Mode” on configuration page `/wp-admin/options-general.php?page=qtranslate-xt#advanced`. Some people may find it convenient to edit the multilingual strings in raw mode, while most admins would prefer to use Language Switching Buttons (LSB) to edit multilingual values.
 
