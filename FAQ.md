@@ -5,6 +5,7 @@
 * If you have integration issues, please read [[Integration Guide]] to find out how to integrate your theme or a 3rd-party plugin with qTranslate-XT.
 
 Here are the main topics covered in this FAQ:
+* [[Languages|FAQ#languages]]
 * [[Translations|FAQ#translations]]
 * [[Custom fields|FAQ#custom-fields]]
 * [[Language switching|FAQ#language-switching]]
@@ -15,23 +16,11 @@ Here are the main topics covered in this FAQ:
 * [[Extensions|FAQ#extensions]]
 
 
-# Translations
+# Languages
 
 ### Is my language supported or included?
 
 Yes, all languages are supported and more and more get included. If yours is not included, you can easily add it through the Language Manager (`/wp-admin/options-general.php?page=qtranslate-xt#languages`). If you are a native speaker of that language, consider sending us the information to be included permanently in the plugin configuration.
-
-### Can I translate slugs?
-
-Plugin [Qtranslate Slug](https://wordpress.org/plugins/qtranslate-slug/ "Plugin QTranslate Slug") is semi-integrated, will work on some configurations, but it is not safe, generally you will end up with some problems. It needs a better integration with qTranslate-XT.
-
-### Is `[:]` necessary at the end of multilingual string?
-
-Generally, yes, it is needed. Oftentimes, it works fine without ending tag, it depends on how ML value is in use. For example, `__('[:en]en-text[:xx]xx-text')` will work the same with or without ending tag. Now, consider that this value was stored in a variable `$ml`, and then theme uses it inside some other text, for example, `__('<language-neutral text>'.$ml.'<other language-neutral text>')`. Then you can see that for ‘en’ language you will get “<language-neutral text>en-text” instead of intended “<language-neutral text>en-text<other language-neutral text>”. Things like that happen routinely in complex themes.
-
-In the future, we plan to improve performance of the plugin by removing all little translation filters and translating the whole resulting page with many embedded multilingual values at once. If ending tags are not there, this would not work at all.
-
-That is why you should always use ending tag `[:]`, just in case to prevent any possible problems.
 
 ### Does plugin support Right-To-Left (RTL) text?
 
@@ -45,9 +34,25 @@ It means that there is no translation entered yet. Just start populating the tra
 
 Yes, it is possible, but it is not simple, since once configured, all the multilingual entries get that code in language tags (`[:xx]`, `{:xx}`, `<!--:xx-->`) and qTranslate-XT may not be aware of some custom multilingual values to change all automatically.
 
+However there is a current **limitation** that only allows the language code to be on 2 letters. It would be good to extend the support for [locales and new href formats](https://github.com/qtranslate/qtranslate-xt/issues/668).
+
 If you really need to change one of the two-letter codes, then you may dump your database in a .sql text file, then replace all language tags with what you need and import the changed database back to the server.
 
 Do not forget to also set the new two-letter code in the configuration of language properties at page `/wp-admin/options-general.php?page=qtranslate-xt&edit=xx`.
+
+# Translations
+
+### Can I translate slugs?
+
+Plugin [Qtranslate Slug](https://wordpress.org/plugins/qtranslate-slug/ "Plugin QTranslate Slug") is semi-integrated, will work on some configurations, but it is not safe, generally you will end up with some problems. It needs a better integration with qTranslate-XT.
+
+### Is `[:]` necessary at the end of multilingual string?
+
+Generally, yes, it is needed. Oftentimes, it works fine without ending tag, it depends on how ML value is in use. For example, `__('[:en]en-text[:xx]xx-text')` will work the same with or without ending tag. Now, consider that this value was stored in a variable `$ml`, and then theme uses it inside some other text, for example, `__('<language-neutral text>'.$ml.'<other language-neutral text>')`. Then you can see that for ‘en’ language you will get “<language-neutral text>en-text” instead of intended “<language-neutral text>en-text<other language-neutral text>”. Things like that happen routinely in complex themes.
+
+In the future, we plan to improve performance of the plugin by removing all little translation filters and translating the whole resulting page with many embedded multilingual values at once. If ending tags are not there, this would not work at all.
+
+That is why you should always use ending tag `[:]`, just in case to prevent any possible problems.
 
 ### Are comments multilingual?
 
