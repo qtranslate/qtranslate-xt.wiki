@@ -1,9 +1,8 @@
-# Language switching methods
+_If you wish to customize language switching on the admin side, see [[Integration Guide]] and the [[JSON configuration]]._
 
-If you wish to customize language switching on the admin side, see [[Integration Guide]] and the [[JSON configuration]].
-These language switching methods are available on the **front-end** side:
+These language switching methods are available for the **front-end** side (main content):
 
-- Add menu item “Language Switcher” to an appropriate menu on your site. It has [[a few customizable options|Language-switching#customization-of-the-language-switcher-menu]].
+- Add menu item “Language Switcher” to an appropriate menu on your site. It has [[a few customizable options|Language-switching-methods#customization-of-the-language-switcher-menu]].
 -  Add widget “qTranslate Language Chooser” to an appropriate widget area on your site. It has a few customizable options as described in other FAQ topics or embedded help text.
 -  Use direct call to `qtranxf_generateLanguageSelectCode($type,$id)` in your templates (pay attention to prefix ‘**qtranxf_**‘  [[instead of|FAQ#compatibility-functions]]  ‘qtrans_’). Argument `$type` currently accepts ‘image’, ‘text’, ‘both’, and ‘dropdown’ choices, which match the choices available in “qTranslate Language Chooser” widget. Example: <?php echo qtranxf_generateLanguageSelectCode(‘both’); ?>. You can change the look of language select list via CSS entries.
 
@@ -84,7 +83,7 @@ into field “Navigation Label”.
 
 Use a widget with CSS tuned for horizontal list, or, if in menu, use a set of custom menu items instead of pre-configured drop-down Language Menu. Configure each item to always switch current page to a specific language as described in the topic above.
 
-### Why a menu item does not follow the translation of the title on the original underlying page or post?
+### Why does a menu item not follow the translation of the title on the original underlying page or post?
 
 WordPress fetches the menu label from an underlying object attached to menu item, if menu item’s own value for “Label” is empty in database. It becomes empty, if the label entered is exactly the same as title on underlying object, like page or post. Once the value of label and title of underlying object are different, menu will show its own version. That is why, if you wish menu item to follow the title of underlying page, enter exactly the same translations for all languages. Note that even extra space will make the values to be different. Sometimes it is easier to remove menu item, save menu, then add item back. It maybe easier to match all the translations exactly using Raw Editor Mode. The option “Editor Mode” defines the way how multilingual fields are edited. It can be adjusted on tab “Advanced” of Settings/Languages page: `/wp-admin/options-general.php?page=qtranslate-xt#advanced`. The help text is provided under available choices on that configuration page.
 
