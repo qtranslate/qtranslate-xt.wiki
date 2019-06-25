@@ -1,8 +1,19 @@
-# Main guides
+# General
 
 * If you are new to qTranslate-XT, please, read [[Startup Guide]].
 * If you think you encountered a bug, please follow the [[Troubleshooting Guide|Troubleshooting]] and then report it providing step-by-step instructions how to reproduce the problem, preferably starting from a fresh standard WordPress installation.
 * If you have integration issues, please read [[Integration Guide]] to find out how to integrate your theme or a 3rd-party plugin with qTranslate-XT.
+
+Here are the main topics covered in this FAQ:
+* [[Translations|FAQ#translations]]
+* [[Custom fields|FAQ#custom-fields]]
+* [[Language switching|FAQ#language-switching]]
+* [[Browser redirection|FAQ#browser-redirection]]
+* [[Developer|FAQ#developer]]
+* [[Legacy|FAQ#legacy]]
+* [[Uninstall|FAQ#uninstall]]
+* [[Extensions|FAQ#extensions]]
+
 
 # Translations
 
@@ -95,15 +106,19 @@ Many plugins and themes pass a value through a call of filter function `apply_fi
 
 Read [[Integration Guide]] for more information on how to integrate qTranslate-XT with a 3rd-party plugin or a theme.
 
-# Language switching methods
+# Language switching
 
 ### What language switching methods are available at front-end?
 
-See [[Language-switching-methods]].
+See [[Front language switching]].
 
 ### Can I change the look of Language Switcher Menu?
 
-See [[Language-switching-methods#customization-of-the-language-switcher-menu]].
+See [[Customization of the Language Switcher Menu|Front-language-switching#customization-of-the-language-switcher-menu]].
+
+### How can I make URL of a custom menu item to be always converted to a specific language?
+
+See [[Front language switcher FAQ|Front-language-switching#faq]].
 
 ### How can i customize language switching on admin side?
 
@@ -161,11 +176,11 @@ We discourage people to make direct calls to the plugin’s functions. Normally,
 
 This may change in the future, but for now, we keep maintaining the original design.
 
-However, this should not be of user concern, since all functions like `[get_term](https://developer.wordpress.org/reference/functions/get_term/)()` or `[get_terms](https://developer.wordpress.org/reference/functions/get_terms/)()` bring properties “name” and “description” in [[Raw ML format|Multilingual-Fields]] at admin side, or already translated to active language at front end. The Raw ML values are also get cached in property `i18n_config` of WP_Term objects at front end, in case a developer still needs them for some reason.
+However, this should not be of user concern, since all functions like `[get_term](https://developer.wordpress.org/reference/functions/get_term/)()` or `[get_terms](https://developer.wordpress.org/reference/functions/get_terms/)()` bring properties “name” and “description” in [[Raw ML format|Multilingual-Fields]] at admin side, or already translated to active language at front-end. The Raw ML values are also get cached in property `i18n_config` of WP_Term objects at front-end, in case a developer still needs them for some reason.
 
 ### I am a developer, how can I retrieve raw values for translated options?
 
-At front end, many multilingual options get translated so that call to function `get_option()` returns a translated to active language value. Sometimes a developer needs to get a raw untranslated [[multilingual|Multilingual-Fields]] value, usually to be able to get a translated value for other than active language. One may retrieve such raw value with a code like this:
+At front-end, many multilingual options get translated so that call to function `get_option()` returns a translated to active language value. Sometimes a developer needs to get a raw untranslated [[multilingual|Multilingual-Fields]] value, usually to be able to get a translated value for other than active language. One may retrieve such raw value with a code like this:
 
 <pre>$alloptions = wp_load_alloptions();//returns loaded/cached values. there is no overhead at runtime
 $raw_value = $alloptions['option_name'];
@@ -216,15 +231,15 @@ The correct strict answer would be ‘No’, although some sites may never notic
 *   language detection algorithm is modified to ensure canonical URL to be processed, otherwise we first redirect to a canonical URL.
 *   language detection within AJAX calls has been improved and custom compatibility modifications in other plugins and themes may now become unnecessary.
 
-# Desinstallation
+# Uninstall
 
 ### Will be translations lost if plugin deactivated and then activated again?
 
-When plugin is deactivated, no changes to database is done. All translations are kept and safe. Sometimes it is good to deactivate plugin to see all the raw [[multilingual|Multilingual-Fields]] values on admin side as well as on front end for troubleshooting purposes.
+When plugin is deactivated, no changes to database is done. All translations are kept and safe. Sometimes it is good to deactivate plugin to see all the raw [[multilingual|Multilingual-Fields]] values on admin side as well as on front-end for troubleshooting purposes.
 
 ### How do I remove qTranslate-XT?
 
-When plugin is deactivated, all [[multilingual|Multilingual-Fields]] values are shown raw at front end. The database needs to be cleaned up if you no longer plan to use the plugin.
+When plugin is deactivated, all [[multilingual|Multilingual-Fields]] values are shown raw at front-end. The database needs to be cleaned up if you no longer plan to use the plugin.
 
 Currently, there is no such function within the plugin. You may try to use 3rd-party plugin [qTranslate Cleanup](https://wordpress.org/plugins/qtranslate-to-wpml-export/), which we never had a chance to test. If you happen to implement a script to do such cleanup properly, [[let us know|Troubleshooting]].
 
@@ -244,7 +259,7 @@ If you wish to use different flag images, point option “Flag Image Path” to 
 
 Current version does not support multilingual media images. It seems to be an inappropriate though, as it would be hard to maintain and would blow up the server disk usage. However, image title, caption and alt text are multilingual fields and their values can be shown on the top of images with CSS configuration, if desired.
 
-### When I try to use Grid Templates of Grid Builder of [WPBakery Visual Composer](https://vc.wpbakery.com/), my front end gets heavily messed up with language tags like `[:xx]` shown around my items in the grid. What am I doing wrong?
+### When I try to use Grid Templates of Grid Builder of [WPBakery Visual Composer](https://vc.wpbakery.com/), my front-end gets heavily messed up with language tags like `[:xx]` shown around my items in the grid. What am I doing wrong?
 
 Grid Templates (`/wp-admin/edit.php?post_type=vc_grid_item`) need not to be a multilingual objects, since they get inserted into other multilingual fields. Embedded multilingual fields are not implemented in qTranslate-XT, and it is not generally needed.
 
