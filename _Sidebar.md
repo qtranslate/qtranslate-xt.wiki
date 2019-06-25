@@ -5,7 +5,7 @@
 ## Translations
 - [[Multilingual fields]]
 - [[Browser redirection]]
-- [[Language switching methods]]
+- [[Front language switching]]
 - [[Plugin Translation]]
 
 ## Integration
