@@ -1,8 +1,10 @@
 _If you wish to customize language switching on the admin side, see [[Integration Guide]] and the [[JSON configuration]]._
 
+# Methods (front-end)
+
 These language switching methods are available for the **front-end** side (main content):
 
-- Add menu item “Language Switcher” to an appropriate menu on your site. It has [[a few customizable options|Language-switching-methods#customization-of-the-language-switcher-menu]].
+- Add menu item “Language Switcher” to an appropriate menu on your site. It has [[a few customizable options|Language-switching#customization-of-the-language-switcher-menu]].
 -  Add widget “qTranslate Language Chooser” to an appropriate widget area on your site. It has a few customizable options as described in other FAQ topics or embedded help text.
 -  Use direct call to `qtranxf_generateLanguageSelectCode($type,$id)` in your templates (pay attention to prefix ‘**qtranxf_**‘  [[instead of|FAQ#compatibility-functions]]  ‘qtrans_’). Argument `$type` currently accepts ‘image’, ‘text’, ‘both’, and ‘dropdown’ choices, which match the choices available in “qTranslate Language Chooser” widget. Example: <?php echo qtranxf_generateLanguageSelectCode(‘both’); ?>. You can change the look of language select list via CSS entries.
 
