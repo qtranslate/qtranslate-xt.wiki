@@ -15,11 +15,12 @@ The first step is to figure out what error is occurring. One possibility is to l
 See the related [WordPress doc about debugging](https://wordpress.org/support/article/debugging-in-wordpress/).
 The following steps may help:
 
-- Enable `WP_DEBUG` in `/wp-config.php`, which may help to see more useful messages: change line `define('WP_DEBUG', false);` to have `true` on both lines.
+- Enable `WP_DEBUG` in `/wp-config.php`, which may help to see more useful messages: change line `define('WP_DEBUG', false);` to have `true`.
 - By default `WP_DEBUG_DISPLAY` is set to true but it will be ignored when `WP_DEBUG` is `false` so you should never have to change `WP_DEBUG_DISPLAY`, but if you ever set it to `false` just comment the line and it should come back to `true`. 
-- Enable WordPress debug logging by setting `WP_DEBUG_LOG` to `true` (see `debug.log`) or other choices.
+- Enable WordPress debug logging by setting `WP_DEBUG_LOG` to `true` (see `debug.log`) or other choices, this could be useful for CLI or CRON jobs.
 - Install a favorite debugging plugin, for example, “[Debug Bar](https://wordpress.org/plugins/debug-bar/ "Plugin ")“, which sometimes help to see the error messages quicker, or more advanced tools such as [Sentry](https://sentry.io/ "Open-source error tracking") which offers powerful tracking features even with the free acount.
 - Try to reproduce the problem under a simpler configuration with as many plugins off as possible and with one of the standard themes, like “Twenty Sixteen”, “StoreFront”, etc. This may help you to figure out which plugin is in conflict.
+- Serious developers would ideally use a development tool with Xdebug and breakpoints enabled.
 
 For problems due to client-side scripts (Javascript) - mostly for the admin section:
 - Lookup if there are any error messages in the console inspector. Most browsers show the console on pressing shortcut Ctrl+Shift+I (Chrome, Safari) or CTRL+Shift+K (Firefox).
