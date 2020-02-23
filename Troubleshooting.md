@@ -13,15 +13,15 @@ The first step is to figure out what error is occurring. One possibility is to l
 See the related [WordPress doc about debugging](https://wordpress.org/support/article/debugging-in-wordpress/).
 The following steps may help:
 
-* Enable `WP_DEBUG` in `/wp-config.php`, which may help to see more useful messages: change line `define('WP_DEBUG', false);` to have `true` on both lines.
-* By default `WP_DEBUG_DISPLAY` is set to true but it will be ignored when `WP_DEBUG` is `false` so you should never have to change `WP_DEBUG_DISPLAY`, but if you ever set it to `false` just comment the line and it should come back to `true`. 
-* Install a favorite debugging plugin, for example, “[Debug Bar](https://wordpress.org/plugins/debug-bar/ "Plugin ")“, which sometimes help to see the error messages quicker, or more advanced tools such as [Sentry](https://sentry.io/ "Open-source error tracking") which offers powerful tracking features even with the free acount.
-* Try to reproduce the problem under a simpler configuration with as many plugins off as possible and with one of the standard themes, like “Twenty Sixteen”, “StoreFront”, etc. This may help you to figure out which plugin is in conflict.
-* Enable WordPress debug logging by setting WP_DEBUG_LOG to `true` (see `debug.log`) or other choices
+- Enable `WP_DEBUG` in `/wp-config.php`, which may help to see more useful messages: change line `define('WP_DEBUG', false);` to have `true` on both lines.
+- By default `WP_DEBUG_DISPLAY` is set to true but it will be ignored when `WP_DEBUG` is `false` so you should never have to change `WP_DEBUG_DISPLAY`, but if you ever set it to `false` just comment the line and it should come back to `true`. 
+- Enable WordPress debug logging by setting WP_DEBUG_LOG to `true` (see `debug.log`) or other choices.
+- Install a favorite debugging plugin, for example, “[Debug Bar](https://wordpress.org/plugins/debug-bar/ "Plugin ")“, which sometimes help to see the error messages quicker, or more advanced tools such as [Sentry](https://sentry.io/ "Open-source error tracking") which offers powerful tracking features even with the free acount.
+- Try to reproduce the problem under a simpler configuration with as many plugins off as possible and with one of the standard themes, like “Twenty Sixteen”, “StoreFront”, etc. This may help you to figure out which plugin is in conflict.
 
 For problems due to client-side scripts (Javascript) - mostly for the admin section:
-* Lookup if there are any error messages in the console inspector. Most browsers show the console on pressing shortcut Ctrl+Shift+I (Chrome, Safari) or CTRL+Shift+K (Firefox).
-* Enable `WP_SCRIPT` constant in `/wp-config.php` to load the scripts in debug mode with more details.
+- Lookup if there are any error messages in the console inspector. Most browsers show the console on pressing shortcut Ctrl+Shift+I (Chrome, Safari) or CTRL+Shift+K (Firefox).
+- Enable `SCRIPT_DEBUG` constant in `/wp-config.php` to load the JS scripts in debug mode with more details.
 
 ## Debugging with PHP
 
@@ -37,7 +37,7 @@ A recommended settings for debugging is:
 zend.assertions = 1
 assert.exceptions = 0
 ```
-The asserts are turned into a warning (E_WARNING). Now the fact that it is shown or not depends on your WP DEBUG configuration which is specific to WordPress.
+The asserts are turned into a warning (E_WARNING) which is good enough. The fact that it is shown or not depends on your WP DEBUG configuration but this is specific to WordPress as described above. Turning into exception might be useful if you have more specific exception handlers.
 
 ## Development vs Production mode
 
@@ -45,23 +45,23 @@ Every website has different needs but this section gives you the most common set
 
 On a **development** website the configuration for debugging looks like:
 
-Config | Value | Comment
+Config | Value (default) | Comment
 -- | -- | --
-zend.assertions | 1 | execute assertions
-assert.exceptions | 0  | turn assertions into E_WARNING
-WP_DEBUG | true | WordPress debugging
-WP_DEBUG_DISPLAY | (true) | This is the default, to show debugging info including warning (and therefore assertions).
+**WP_DEBUG** | **true** | Enable WordPress debugging
+WP_DEBUG_DISPLAY | (true) | this is the default, to show debugging info including warning (and therefore assertions).
 SCRIPT_DEBUG | true | only for JS scripts in WP/plugins
+zend.assertions | (1) | execute assertions
+assert.exceptions | (0)  | turn assertions into E_WARNING
 
 On a **production** website the most optimal configuration for the performance looks like:
 
-Config | Value | Comment
+Config | Value (default) | Comment
 -- | -- | --
-zend.assertions | -1 | skip for faster execution!
-assert.exceptions | (0) | Irrelevant because it's not executed
-WP_DEBUG | false | also for faster runtime but only for the WP/plugins (conditional)
-WP_DEBUG_DISPLAY | (true) | Irrelevant because WP_DEBUG false. You don't need to set it.
-SCRIPT_DEBUG | false | only for JS scripts in WP/plugins
+WP_DEBUG | (false) | also for faster runtime but only for the WP/plugins (conditional)
+WP_DEBUG_DISPLAY | (true) | irrelevant because WP_DEBUG false. You don't need to set it.
+SCRIPT_DEBUG | (false) | only for JS scripts in WP/plugins
+zend.assertions | -1 | skip for faster execution! BUT it can be a good idea to keep the assertions enabled even in production!
+assert.exceptions | (0) | anyway irrelevant with -1 above
 
 # Frequent problems
 
