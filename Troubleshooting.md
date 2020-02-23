@@ -1,8 +1,10 @@
 If you are looking for an answer to “How to …” question, it may help to read [[FAQ]]. 
 
-Please, make sure you use the latest qTranslate-XT and WordPress. However, one possible cause of problems may come from newer versions of third-party plugins that create some regressions and integration issues. It is impossible to test all combinations of plugins, so please be patient and report the problem the best as you can with the versions given from the **Troubleshooting** section in qTranslate-XT options. Other users having the same plugins may help you. 
+Please, make sure you use the latest qTranslate-XT and WordPress. However, one possible cause of problems may come from newer versions of third-party plugins that create some regressions and integration issues. It is impossible to test all combinations of plugins, so please be patient.
+- first check the open [issues](https://github.com/qtranslate/qtranslate-xt/issues) and look if someone didn't report a similar problem,
+- if it's a new issue, report the problem the best as you can. Other users having the same plugins may help you.
 
-Usually the most crucial bugs are fixed soon. In some cases, a report of a trouble starts with a statement like “I updated some plugins/theme and my site went blank at front end …”. Blank page at front-end normally indicates a fatal error in the PHP code. For purely technical problem it is crucial that the developers are able to reproduce it otherwise there is little chance the problem can be fixed. The more accurate information, the faster the fix. Activating the debugging features in PHP and WordPress help a lot. 
+For purely technical problem it is crucial that the developers are able to reproduce it otherwise there is little chance the problem can be fixed. The more accurate information, the faster the fix. Enabling the debugging features in PHP and WordPress helps a lot. 
 
 # Debugging
 
@@ -15,7 +17,7 @@ The following steps may help:
 
 - Enable `WP_DEBUG` in `/wp-config.php`, which may help to see more useful messages: change line `define('WP_DEBUG', false);` to have `true` on both lines.
 - By default `WP_DEBUG_DISPLAY` is set to true but it will be ignored when `WP_DEBUG` is `false` so you should never have to change `WP_DEBUG_DISPLAY`, but if you ever set it to `false` just comment the line and it should come back to `true`. 
-- Enable WordPress debug logging by setting WP_DEBUG_LOG to `true` (see `debug.log`) or other choices.
+- Enable WordPress debug logging by setting `WP_DEBUG_LOG` to `true` (see `debug.log`) or other choices.
 - Install a favorite debugging plugin, for example, “[Debug Bar](https://wordpress.org/plugins/debug-bar/ "Plugin ")“, which sometimes help to see the error messages quicker, or more advanced tools such as [Sentry](https://sentry.io/ "Open-source error tracking") which offers powerful tracking features even with the free acount.
 - Try to reproduce the problem under a simpler configuration with as many plugins off as possible and with one of the standard themes, like “Twenty Sixteen”, “StoreFront”, etc. This may help you to figure out which plugin is in conflict.
 
@@ -47,7 +49,7 @@ On a **development** website the configuration for debugging looks like:
 
 Config | Value (default) | Comment
 -- | -- | --
-**WP_DEBUG** | **true** | Enable WordPress debugging
+WP_DEBUG | true | Enable WordPress debugging
 WP_DEBUG_DISPLAY | (true) | this is the default, to show debugging info including warning (and therefore assertions).
 SCRIPT_DEBUG | true | only for JS scripts in WP/plugins
 zend.assertions | (1) | execute assertions
@@ -90,6 +92,7 @@ assert.exceptions | (0) | anyway irrelevant with -1 above
 # Report an issue
 
 Finally, if you can't solve the problem you can [report the issue](https://github.com/qTranslate/qtranslate-xt/issues). The result of these investigation steps will be a useful information to mention. When you submit the ticket please follow:
+- first look at the current issues to see if the problem hasn't been reported yet
 - keep the title short
 - describe your problem accurately so it can be understood / reproduced
 - give the versions from the Troubleshooting section in the options
