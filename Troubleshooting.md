@@ -28,7 +28,7 @@ For problems due to client-side scripts (Javascript) - mostly for the admin sect
 
 ## Debugging with PHP
 
-If you can't idenfity the problem, a generic PHP feature to check is the level of [assertions](https://www.php.net/manual/en/function.assert.php) in your PHP interpreter. From the command line you can run `php -i | grep assert` or check `php --ini` to list your configuration files.
+If you can't idenfity the problem, a generic PHP feature to check is the level of [assertions](https://www.php.net/manual/en/function.assert.php) in your PHP interpreter. From the command line you can run `php -i | grep assert` or check `php --ini` to list your configuration files. Here are the settings valid with PHP 7.
 
 Directive | Default value | Possible values
 -- | -- | --
@@ -44,27 +44,15 @@ The asserts are turned into a warning (E_WARNING) which is good enough. The fact
 
 ## Development vs Production mode
 
-Every website has different needs but this section gives you the most common setups to switch between development and production. Even on a website in production it can be very useful to have some of the debugging features enabled, but of course this might degrade the performance.
+Every website has different needs but this section gives you the most common setups to switch between development and production. In production you look rather for the most optimal performance. But even then, it can be very useful to have some of the debugging features enabled, but of course this might degrade the performance. Here are some suggestions, leaving the default as much as possible:
 
-On a **development** website the configuration for debugging looks like:
-
-Config | Value (default) | Comment
--- | -- | --
-WP_DEBUG | true | Enable WordPress debugging
-WP_DEBUG_DISPLAY | (true) | this is the default, to show debugging info including warning (and therefore assertions).
-SCRIPT_DEBUG | true | only for JS scripts in WP/plugins
-zend.assertions | (1) | execute assertions
-assert.exceptions | (0)  | turn assertions into E_WARNING
-
-On a **production** website the most optimal configuration for the performance looks like:
-
-Config | Value (default) | Comment
--- | -- | --
-WP_DEBUG | (false) | also for faster runtime but only for the WP/plugins (conditional)
-WP_DEBUG_DISPLAY | (true) | irrelevant because WP_DEBUG false. You don't need to set it.
-SCRIPT_DEBUG | (false) | only for JS scripts in WP/plugins
-zend.assertions | -1 | skip for faster execution! BUT it can be a good idea to keep the assertions enabled even in production!
-assert.exceptions | (0) | anyway irrelevant with -1 above
+Config | Default | Dev | Prod | Comment
+-- | -- | -- | -- | --
+WP_DEBUG | false | true |  | also for faster runtime, only for the WP/plugins
+WP_DEBUG_DISPLAY | true | | | only matters when WP_DEBUG is true so you generally never override this (more intended to be disabled for CLI/CRON)
+SCRIPT_DEBUG | false | (true) | | only when debugging JS scripts in WP/plugins
+zend.assertions | 1 | | (-1) | skip for faster PHP execution BUT it can be a good idea to keep the assertions enabled even in production!
+assert.exceptions | 0 | | | turn assertions into E_WARNING (irrelevant with zend.assertions != 1)
 
 # Frequent problems
 
