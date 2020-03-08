@@ -1,33 +1,47 @@
-This guide assumes that the reader is already familiar with the way of how [qTranslate-XT](Home) works and with general purpose of this plugin, otherwise it is recommended to first read pages like [Startup Guide](Startup-Guide), [FAQ](FAQ), general [plugin description](https://wordpress.org/plugins/qtranslate-x/), and to have at least one site already successfully running under qTranslate-XT.
+This guide assumes that the reader is already familiar with the way of how [qTranslate-XT](Home) works and with general purpose of this plugin, otherwise it is recommended to first read pages like [Startup Guide](Startup-Guide), [FAQ](FAQ), general [plugin description](https://wordpress.org/plugins/qtranslate-xt/), and to have at least one site already successfully running under qTranslate-XT.
 
 Plugin [qTranslate-XT](Home) is designed to be configurable to support arbitrary themes and plugins. We are currently working to design and to improve the 3rd-party integration  framework and any [suggestion](https://github.com/qtranslate/qtranslate-xt/issues) is very welcome.
 
-What is described below is implemented starting from version 3.4 or the latest version of qTranslate-X, available from [GitHub](https://github.com/qTranslate/qtranslate-xt).
+What is described below is implemented starting from version 3.4 or the latest version of qTranslate-XT, available from [GitHub](https://github.com/qTranslate/qtranslate-xt).
 
 If you wish to add some translatable fields for custom plugins or themes, follow the steps below to create a [JSON-encoded configuration file](JSON-Configuration). Once you got it working, do not forget to send your file to the plugin authors, to include it into their distribution. You may also ask the plugin authors to review these notes and to create an applicable configuration file. In many simple cases, all a developer would need to do is to set class “i18n-multilingual” on the fields that need to be multilingual.
 
 ### What does the integration mean?
 
-1.  Any localization plugin needs to know which text fields are designed to be [multilingual](Multilingual-Fields "Multilingual Fields"). In case of qTranslate-X, it means to store multilingual text values for such fields and to provide an admin interface to edit multilingual values in a user-friendly way. Hence, the first task of integration is to provide the information about which fields are desired to be multilingual.
+1.  Any localization plugin needs to know which text fields are designed to be [multilingual](Multilingual-Fields "Multilingual Fields"). In case of qTranslate-XT, it means to store multilingual text values for such fields and to provide an admin interface to edit multilingual values in a user-friendly way. Hence, the first task of integration is to provide the information about which fields are desired to be multilingual.
 2.  The second task is to “translate” multilingual fields at frontend, which means that a text in currently active viewer language is extracted from each multilingual value to be displayed at frontend.
 
-To _integrate_ a plugin or theme with qTranslate-X means to provide relevant information for these two tasks.
+To _integrate_ a plugin or theme with qTranslate-XT means to provide relevant information for these two tasks.
 
 Below is the description of how integration can be done. There are a few [integrating plugins](Integrated-plugins) which already implement some of the methods described. It may be useful to look at their code, and to use them as a starting point for your own plugin if necessary.
 
 ### Configuration is loaded from a collection of JSON-encoded files.
 
-Configuration page `"/wp-admin/options-general.php?page=qtranslate-x#integration"` provides options “Configuration Files” and “Custom Configuration”, which load configuration for qTranslate-X from file [i18n-config.json](https://github.com/qTranslate/qtranslate-xt/blob/master/i18n-config.json "Default configuration file for qTranslate-X") distributed with the plugin, and/or from 3rd-party files in [JSON-encoded format](JSON-Configuration). Other plugins and themes may include file `i18n-config.json` in the root folder of their distribution for qTranslate-X to pick it up and to load on a plugin activation or on a theme switch.
+Configuration page `"/wp-admin/options-general.php?page=qtranslate-xt#integration"` provides options “Configuration Files” and “Custom Configuration”, which load the main configuration for qTranslate-XT from file [i18n-config.json](https://github.com/qTranslate/qtranslate-xt/blob/master/i18n-config.json "Default configuration file for qTranslate-XT") distributed with the plugin, and/or from 3rd-party files in [JSON-encoded format](JSON-Configuration). Other plugins and themes may include file `i18n-config.json` in the root folder of their distribution for qTranslate-XT to pick it up and to load on a plugin activation or on a theme switch.
 
-The following places are searched for `i18n-config.json` files on a plugin activation or on a switch of the theme (in the order of priority):
+On activation of qTranslate-XT, the whole list of configuration files is updated, merging all the groups in the following order:
+1. Main configuration file
+2. Themes
+3. Must-use plugins ([must-use plugins](https://wordpress.org/support/article/must-use-plugins/))
+4. Plugins
 
-*   `/wp-content/themes/[active theme]/i18n-config.json`
-*   `/wp-content/mu-plugins/[any active plugin]/i18n-config.json`
-*   `/wp-content/plugins/[any active plugin]/i18n-config.json`
-*   `/wp-content/plugins/qtranslate-x/i18n-config/themes/[active theme slug]/i18n-config.json`
-*   `/wp-content/plugins/qtranslate-x/i18n-config/plugins/[slug of any active plugin]/i18n-config.json`
+For each group, the following places are searched for `i18n-config.json` files in the order of priority, first looking for an external file, then for built-in configuration provided by qTranslate-XT. These paths are listed for a standard WordPress installation. The actual paths may vary depending on your setup. Only the first file found is kept for each group (plugin or theme), in response to different events. 
 
-These paths are listed for a standard WordPress installation. The actual paths may vary depending on your setup.
+- On a plugin activation & for all plugins on activation of qTranslate-XT
+
+1. `/wp-content/plugins/[plugin-dirname]/i18n-config.json`
+2. `/wp-content/plugins/qtranslate-xt/i18n-config/plugins/[plugin-dirname]/i18n-config.json`
+
+- On a switch of the theme & on activation of qTranslate-XT
+
+1. `/wp-content/themes/[active theme]/i18n-config.json`
+2. `/wp-content/plugins/qtranslate-xt/i18n-config/themes/[active theme slug]/i18n-config.json`
+3. The search starts continues with the parent theme(s), aggregating the theme configuration recursively as long as applicable, but only the first file found is kept for each child or parent theme.
+
+- Must-use plugins are always active, therefore they are only searched on the activation of qTranslate-XT
+
+1. `/wp-content/mu-plugins/[mu-plugin-basename]/i18n-config.json`
+2. `/wp-content/plugins/qtranslate-xt/i18n-config/plugins/[muplugin-basename]/i18n-config.json`
 
 Option “Configuration Files” gets auto-adjusted if some relevant `i18n-config.json` files are found. A configuration files of deactivated plugins or theme get auto-removed from option “Configuration Files”. In most cases, this is what you would want to do, otherwise you may adjust option “Configuration Files” manually.
 
@@ -35,7 +49,7 @@ The configuration may be customized further through additional configuration fil
 
 The order of files listed in option “Configuration Files” matters, since each next configuration file may override the values of some configuration tokens already provided within one of the previous files. Configuration provided in option “Custom Configuration” gets processed in the same way as the one loaded from files. It is a convenient shorthand for small enough pieces of configuration to try before they get finalized in some configuration file. “Custom Configuration” gets processed last, giving you an opportunity to override any other already loaded configuration token.
 
-**Important**: After one of the configuration files is modified, the configuration needs to be re-saved by pressing button “Save Changes” on page `/wp-admin/options-general.php?page=qtranslate-x#integration`, in order for the file modifications to take effect.
+**Important**: After one of the configuration files is modified, the configuration needs to be re-saved by pressing button “Save Changes” on page `/wp-admin/options-general.php?page=qtranslate-xt#integration`, in order for the file modifications to take effect.
 
 In the majority of cases, a configuration file is the only thing that one needs in order to integrate a 3rd-party plugin or theme. A user may prepare such a file by oneself. Looking through the examples of [existent configuration files](https://github.com/qTranslate/qtranslate-xt/tree/master/i18n-config "Examples of configuration files") may help a lot.
 
