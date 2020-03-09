@@ -53,7 +53,11 @@ The order of files listed in option “Configuration Files” matters, since eac
 
 In the majority of cases, a configuration file is the only thing that one needs in order to integrate a 3rd-party plugin or theme. A user may prepare such a file by oneself. Looking through the examples of [existent configuration files](https://github.com/qTranslate/qtranslate-xt/tree/master/i18n-config "Examples of configuration files") may help a lot.
 
-If a more advanced PHP coding is needed to implement sophisticated additional filters and features, then creating a [separate integrating plugin](Developer-interface "Guide to writing an integrating plugin") is the only way. For example, in order to integrate plugin [WooCommerce](https://wordpress.org/plugins/woocommerce/) one needs to save the language in which an order was made in order to use the same language in communication e-mails with a customer later. This cannot be done in a general way through a simple configuration file, and therefore an integrating plugin has been created: [WooCommerce & qTranslate-X](https://wordpress.org/plugins/woocommerce-qtranslate-x). This legacy plugin has now been merged as an internal module in qTranslate-XT.
+### Modules and plugins
+
+If more advanced PHP coding is needed to implement sophisticated additional filters and features, then a simple configuration file is not enough. For example, in order to integrate plugin [WooCommerce](https://wordpress.org/plugins/woocommerce/) one needs to save the language in which an order was made in order to use the same language in communication e-mails with a customer later. qTranslate-XT now supports popular plugins such as WooCommerce or ACF through built-in [modules](https://github.com/qtranslate/qtranslate-xt/tree/master/modules).
+
+If you want to add support for new plugins, you can look at the existing modules and propose a Pull Request to integrate your changes. Another solution is to create a [separate plugin](Developer-interface "Guide to writing an integrating plugin") for a whole customized behavior. You can also achieve similar integration with themes.
 
 ### How to designate the fields to be multilingual?
 
