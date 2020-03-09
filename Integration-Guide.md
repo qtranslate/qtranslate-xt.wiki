@@ -19,13 +19,13 @@ Below is the description of how integration can be done. There are a few [integr
 
 Configuration page `"/wp-admin/options-general.php?page=qtranslate-xt#integration"` provides options “Configuration Files” and “Custom Configuration”, which load the main configuration for qTranslate-XT from file [i18n-config.json](https://github.com/qTranslate/qtranslate-xt/blob/master/i18n-config.json "Default configuration file for qTranslate-XT") distributed with the plugin, and/or from 3rd-party files in [JSON-encoded format](JSON-Configuration). Other plugins and themes may include file `i18n-config.json` in the root folder of their distribution for qTranslate-XT to pick it up and to load on a plugin activation or on a theme switch.
 
-On activation of qTranslate-XT, the whole list of configuration files is updated, merging all the groups in the following order:
+On activation of qTranslate-XT, the whole set of configuration files is updated in the following order:
 1. Main configuration file
 2. Themes
 3. Must-use plugins ([must-use plugins](https://wordpress.org/support/article/must-use-plugins/))
 4. Plugins
 
-For each group, the following places are searched for `i18n-config.json` files in the order of priority, first looking for an external file, then for built-in configuration provided by qTranslate-XT. These paths are listed for a standard WordPress installation. The actual paths may vary depending on your setup. Only the first file found is kept for each group (plugin or theme), in response to different events. 
+For each group, the following places are searched for `i18n-config.json` files in the given order of priority, first looking for an external file, then for built-in configuration provided by qTranslate-XT. Only the first file found is kept for each group (plugin or theme), in response to different events. 
 
 - On a plugin activation & for all plugins on activation of qTranslate-XT
 
@@ -34,14 +34,16 @@ For each group, the following places are searched for `i18n-config.json` files i
 
 - On a switch of the theme & on activation of qTranslate-XT
 
-1. `/wp-content/themes/[active theme]/i18n-config.json`
-2. `/wp-content/plugins/qtranslate-xt/i18n-config/themes/[active theme slug]/i18n-config.json`
-3. The search starts continues with the parent theme(s), aggregating the theme configuration recursively as long as applicable, but only the first file found is kept for each child or parent theme.
+1. `/wp-content/themes/[theme-stylesheet]/i18n-config.json`
+2. `/wp-content/plugins/qtranslate-xt/i18n-config/themes/[theme-stylesheet]/i18n-config.json`
+3. The search continues with the parent theme(s), aggregating the theme configuration recursively as long as applicable, but only the first file found is kept for each child or parent theme.
 
 - Must-use plugins are always active, therefore they are only searched on the activation of qTranslate-XT
 
 1. `/wp-content/mu-plugins/[mu-plugin-basename]/i18n-config.json`
-2. `/wp-content/plugins/qtranslate-xt/i18n-config/plugins/[muplugin-basename]/i18n-config.json`
+2. `/wp-content/plugins/qtranslate-xt/i18n-config/plugins/[mu-plugin-basename]/i18n-config.json`
+
+These paths are listed for a standard WordPress installation. The actual paths may vary depending on your setup. Note the mu-plugins only consist of files, not directories unlike the plugins, but the basename of the file is used similarly. 
 
 Option “Configuration Files” gets auto-adjusted if some relevant `i18n-config.json` files are found. A configuration files of deactivated plugins or theme get auto-removed from option “Configuration Files”. In most cases, this is what you would want to do, otherwise you may adjust option “Configuration Files” manually.
 
