@@ -1,14 +1,16 @@
 If you are looking for an answer to “How to …” question, it may help to read [[FAQ]]. 
 
-Please, make sure you use the latest qTranslate-XT and WordPress. However, one possible cause of problems may come from newer versions of third-party plugins that create some regressions and integration issues. It is impossible to test all combinations of plugins, so please be patient.
+Please make sure you use the latest qTranslate-XT and WordPress. 
 - first check the open [issues](https://github.com/qtranslate/qtranslate-xt/issues) and look if someone didn't report a similar problem,
-- if it's a new issue, report the problem the best as you can. Other users having the same plugins may help you.
-
-For purely technical problem it is crucial that the developers are able to **reproduce it** otherwise there is **very little chance the problem can be fixed**. The more accurate information, the faster the fix. Enabling the debugging features in PHP and WordPress helps a lot. 
+- if it's a new issue, report the problem the best as you can so that the developers can **reproduce it** and other users may also help you.
 
 # Integration with other plugins
 
-WordPress is very heterogeneous environment with an infinite possibility of combinations of plugins that could affect the normal behavior or qTranslate-XT. The first thing you should do is to **disable all possible plugins** and enable them one at a time to identify some potential integration conflicts. Once you have identified the minimal combination of plugins try to investigate more by identifying the exact case so it can be reproduced and by debugging the technical error so it can be fixed.
+A frequent cause of problems comes from newer versions of third-party plugins that create some regressions and integration issues. WordPress is very heterogeneous environment with an infinite possibility of combinations of plugins that could affect the normal behavior or qTranslate-XT. It is impossible to test all combinations of plugins, especially because of the nature of qTranslate-XT working at a low level in WordPress.
+
+The first thing you should do is to **disable all possible plugins** and enable them one at a time to identify some potential integration conflicts. Once you have identified the combination of plugins creating the problem, try to push a bit the investigation as much as you can.
+
+For purely technical problem it is crucial that the developers are able to **reproduce it** otherwise there is **very little chance the problem can be fixed**. The more accurate information, the faster the fix. Enabling the debugging features in PHP and WordPress helps a lot. 
 
 # Debugging
 
