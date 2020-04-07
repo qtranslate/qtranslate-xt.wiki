@@ -5,6 +5,7 @@
 * If you have integration issues, please read [[Integration Guide]] to find out how to integrate your theme or a 3rd-party plugin with qTranslate-XT.
 
 Here are the main topics covered in this FAQ:
+* [[Gutenberg|FAQ#gutenberg]]
 * [[Languages|FAQ#languages]]
 * [[Translations|FAQ#translations]]
 * [[Custom fields|FAQ#custom-fields]]
@@ -15,6 +16,19 @@ Here are the main topics covered in this FAQ:
 * [[Uninstall|FAQ#uninstall]]
 * [[Extensions|FAQ#extensions]]
 
+# Gutenberg
+
+The block editor ([Gutenberg](https://wordpress.org/gutenberg/)) is partially supported in *Single Language edit mode* only (*). It is recommended you install the [Classic Editor](https://wordpress.org/plugins/classic-editor/) to keep the usual features using the legacy TinyMCE editor. This plugin is very convenient as it allows you to select which editor to use as default or for every post.
+
+**DISCLAIMER**: this feature is only a recent addition and there might be some problems we are not aware of. Though the operations should not put your database at risk, better to always backup regularly. The main risk concerns the post being edited. Be sure to test this separately first, before using it in full production.
+
+(*) The limitation to single language mode means you have to edit every language separately, one after the other.
+If you want to publish a post with all languages at the same time:
+* edit the first language and save the content as draft
+* switch to other language, save as draft - IGNORE the warnings -> known issue [#809](https://github.com/qtranslate/qtranslate-xt/issues/809)
+* finally publish the whole post with all languages.
+
+The support for Language Switching Buttons (LSB) requires much more work because of the whole different software architecture of Gutenberg. Other solutions may come later.
 
 # Languages
 
