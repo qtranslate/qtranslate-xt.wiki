@@ -1,8 +1,9 @@
 If you are looking for an answer to “How to …” question, it may help to read [[FAQ]]. 
 
 Please make sure you use the latest qTranslate-XT and WordPress. 
-- first check the open [issues](https://github.com/qtranslate/qtranslate-xt/issues) and look if someone didn't report a similar problem,
+- first check the open [issues](https://github.com/qtranslate/qtranslate-xt/issues) and look if someone didn't report a similar problem.
 - if it's a new issue, report the problem the best as you can so that the developers can **reproduce it** and other users may also help you.
+- there is no support for specific development and github is not a forum. This is a free plugin and the work of integration is yours. Only well-documented technical issues or appropriate feature requests will be accepted. Suggestions for new features may only be considered if they they are clearly described and if they concern a broad use of the plugin. Proposals for code changes are welcome through usual [Pull Requests (PR)](https://github.com/qtranslate/qtranslate-xt/pulls) with github.
 
 # Integration with other plugins
 
