@@ -4,26 +4,29 @@ A field content is retrieved from the database by WordPress framework to be show
 
 In [[qTranslate-XT|Home]], one can declare a field to be “multilingual” or “translatable”, which means that such a field now contains multilingual information. To store multilingual information, qTranslate-XT uses language tags like `[:en]`, `{:en}` or `<!--:en-->`. For example, multilingual field value may look like this:
 
-<pre>[:en]English Text[:xx]Other language Text[:]</pre>
+`[:en]English Text[:xx]Other language Text[:]`
 
 or like this
 
-<pre>{:en}English Text{:xx}Other language Text{:}</pre>
+`{:en}English Text{:xx}Other language Text{:}`
 
 or like this
 
-<pre><!--:en-->English Text<!--:--><!--:xx-->Other language Text Text<!--:--></pre>
+`<!--:en-->English Text<!--:--><!--:xx-->Other language Text Text<!--:-->`
 
 The latter encoding from the original [qTranslate](https://wordpress.org/plugins/qtranslate/ "Original plugin qTranslate") plugin is now considered obsolete, but still works. Two-letter abbreviation ‘xx’ is a language code, which is assigned to each enabled language at the initial qTranslate-XT [[setup time|Startup-Guide]].
 
-Note that a closing tag `[:]` placed right before the opening tag is redundant, and gets ignored. For example, the following encoding is equivalent to the example above:
+Note that a closing tag `[:]` placed right before the opening tag is redundant, and gets ignored. For example, don't write:
 
-<pre>[:en]English Text[:][:xx]Other language Text[:]</pre>
+`[:en]English Text[:][:xx]Other language Text[:]`
+
+but simply:
+
+`[:en]English Text[:xx]Other language Text[:]`
 
 You may also embed language-neutral text in-between the language-specific content, like this:
 
-<pre><html-language-neutral-text>[:en]English Text[:]<html-language-neutral-text>[:xx]Other language Text[:]<html-language-neutral-text>
-</pre>
+`<html-language-neutral-text>[:en]English Text[:]<html-language-neutral-text>[:xx]Other language Text[:]<html-language-neutral-text>`
 
 Note that ending tags `[:]` are [[generally necessary|FAQ#is--necessary-at-the-end-of-multilingual-string]] and you should always use them when entering ML values manually.
 
