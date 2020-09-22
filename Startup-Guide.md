@@ -20,6 +20,8 @@ See the main readme for a [list of initial steps to install a plugin](https://gi
 
 If your site previously used some other multilingual plugin, then please read the [[Migration-Guide]].
 
+**Gutenberg **is supported but there are some limitations. To enable the switching buttons, it is recommended to install the Classic Editor, see our [[FAQ#gutenberg]].
+
 ### First steps
 
 **After activation** of qTranslate-XT, it is advisable to add “English” as one of the enabled languages and switch to it, when working with this instructions, otherwise it might be hard to match titles and names of items mentioned here with what you see on your admin screen.
