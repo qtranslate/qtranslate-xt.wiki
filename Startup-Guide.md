@@ -20,7 +20,7 @@ See the main readme for a [list of initial steps to install a plugin](https://gi
 
 If your site previously used some other multilingual plugin, then please read the [[Migration-Guide]].
 
-**Gutenberg **is supported but there are some limitations. To enable the switching buttons, it is recommended to install the Classic Editor, see our [[FAQ#gutenberg]].
+**Gutenberg** is supported but there are some limitations. To enable the switching buttons, it is recommended to install the Classic Editor, see our [[FAQ#gutenberg]].
 
 ### First steps
 
