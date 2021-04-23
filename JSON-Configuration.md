@@ -55,12 +55,14 @@ The value of each item in array “admin-config” is a hash table with the foll
 
     In fact, token ‘form’ does not have to define `<form>` element, it can be an arbitrary HTML element, within which all configured fields are searched. All `<input>` fields must belong to a form, but display fields may be outside of a form. Thus, token ‘form’ simply defines a parent HTML element to search fields under. If ‘form’ is omitted, then the whole document is searched for each particular field listed.
 
-*   “js-conf” – list of scripts to be executed before line “new qTranslateX” in `qtranslate-xt/admin/js/common.js`. It gives a chance to alter configuration variable qTranslateConfig. Each item defines one script with the the same key names as the names of arguments of WordPress function [wp_register_script](https://developer.wordpress.org/reference/functions/wp_register_script/ "Documentation of WordPress function 'wp_register_script'"):
-    *   “handle” – name of handle. If omitted, then the key of this token is considered to be the handle.
-    *   “src” – file path, which is relative to ‘wp-content’ directory. If it starts with ‘./’, then the path is relative to  ‘plugins/qtranslate-x’ directory. Absolute file paths also acceptable.
-    *   “ver” – version of the script. If omitted, the version of plugin qTranslate-X is in use.
-    *   ‘javascript’ – a text of the code itself. It works well for small enough code instead of creating a separate `.js` file.
-*   “js-exec” – List of scripts to be executed after “new qTranslateX” in ‘qtranslate-x/admin/js/common.js’. It gives a chance to execute additional actions on qTranslateConfig.qtx. The possible “key=>value” pairs are the same as for key ‘js-conf’.
+Deprecated:
+
+* ~“js-conf” – list of scripts to be executed before line “new qTranslateX” in `qtranslate-xt/admin/js/common.js`. It gives a chance to alter configuration variable qTranslateConfig. Each item defines one script with the the same key names as the names of arguments of WordPress function [wp_register_script](https://developer.wordpress.org/reference/functions/wp_register_script/ "Documentation of WordPress function 'wp_register_script'"):~
+    * ~“handle” – name of handle. If omitted, then the key of this token is considered to be the handle.~
+    * ~“src” – file path, which is relative to ‘wp-content’ directory. If it starts with ‘./’, then the path is relative to  ‘plugins/qtranslate-x’ directory. Absolute file paths also acceptable.~
+    * ~“ver” – version of the script. If omitted, the version of plugin qTranslate-X is in use.~
+    * ~‘javascript’ – a text of the code itself. It works well for small enough code instead of creating a separate `.js` file.~
+* ~“js-exec” – List of scripts to be executed after “new qTranslateX” in ‘qtranslate-x/admin/js/common.js’. It gives a chance to execute additional actions on qTranslateConfig.qtx. The possible “key=>value” pairs are the same as for key ‘js-conf’.~
 
 ## Syntax of “front-config” branch
 
