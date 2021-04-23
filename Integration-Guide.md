@@ -1,8 +1,6 @@
 This guide assumes that the reader is already familiar with the way of how [qTranslate-XT](Home) works and with general purpose of this plugin, otherwise it is recommended to first read pages like [Startup Guide](Startup-Guide), [FAQ](FAQ), general [plugin description](https://wordpress.org/plugins/qtranslate-xt/), and to have at least one site already successfully running under qTranslate-XT.
 
-Plugin [qTranslate-XT](Home) is designed to be configurable to support arbitrary themes and plugins. We are currently working to design and to improve the 3rd-party integration  framework and any [suggestion](https://github.com/qtranslate/qtranslate-xt/issues) is very welcome.
-
-What is described below is implemented starting from version 3.4 or the latest version of qTranslate-XT, available from [GitHub](https://github.com/qTranslate/qtranslate-xt).
+Plugin [qTranslate-XT](Home) is designed to be configurable to support arbitrary themes and plugins. Any [suggestion](https://github.com/qtranslate/qtranslate-xt/issues) is very welcome.
 
 If you wish to add some translatable fields for custom plugins or themes, follow the steps below to create a [JSON-encoded configuration file](JSON-Configuration). Once you got it working, do not forget to send your file to the plugin authors, to include it into their distribution. You may also ask the plugin authors to review these notes and to create an applicable configuration file. In many simple cases, all a developer would need to do is to set class “i18n-multilingual” on the fields that need to be multilingual.
 
@@ -97,7 +95,3 @@ Read [Guide for Custom Java Scripts](Custom-Javascript) for more information.
 ### When JSON-encoded configuration is not enough.
 
 If JSON-encode configuration cannot satisfy all your needs, then an additional integrating plugin or a child theme may be developed to facilitate whatever extra complex functionality is needed. Read [PHP Developer Guide](Developer-Interface "Writing an integrating plugin") for more information.
-
-### Help wanted!
-
-The integration framework is still being developed and a few crucial design decisions are still to be made. You can also [submit a ticket on github](https://github.com/qtranslate/qtranslate-xt/issues) to open a discussion.
