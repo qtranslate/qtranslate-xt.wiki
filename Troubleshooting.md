@@ -62,6 +62,18 @@ SCRIPT_DEBUG | false | (true) | | only when debugging JS scripts in WP/plugins
 zend.assertions | 1 | | (-1) | skip for faster PHP execution BUT it can be a good idea to keep the assertions enabled even in production!
 assert.exceptions | 0 | | | turn assertions into E_WARNING (irrelevant with zend.assertions != 1)
 
+## Debugging Javascript
+
+The JS scripts for production are distributed in `qtranslate-xt/dist`. They are bunded with `wepback` via `npm`.  
+For JS developers willing to debug qTranslate-XT or to implement new features, it is possible to build locally the target scripts with different levels. To update the scripts from `qtranslate-xt` folder:
+- `npm install`:  install/update node.js dependencies (`node_modules`)
+- `npm run build`:  minified versions for production
+- `npm run dev`: debug versions for development with original source maps
+- `npm run watch`: debug versions for active development with auto-rebuild
+
+System requirements: `node.js` (recommended version LTS) and `npm`.  
+For more information about webpack devool: https://webpack.js.org/configuration/devtool/
+
 # Frequent problems
 
 - **Blank page at frontend**: in case of blank page, in most of cases seen, it was a fatal error from a call to undefined function name of which starts with `qtrans_*`, which is explained in [[FAQ topic|FAQ#CompatibilityFunctions]]. Most likely solution is to turn on option “Compatibility Functions” on page `/wp-admin/options-general.php?page=qtranslate-xt#integration`.
