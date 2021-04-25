@@ -4,7 +4,7 @@ An object instance of class `qTranslateX` (`qTranslateConfig.js.qtx`) holds and 
 
 ## API
 
-Disclaimer: this description is obsolete, to be updated. Check the functions in the JS code documented as "_Designed as interface for other plugin integration._"
+**Disclaimer: this description is possibly obsolete, to be updated. Check the functions in the JS code documented as "_Designed as interface for other plugin integration._"**
 
 Below is the list of provided java interface functions:
 
