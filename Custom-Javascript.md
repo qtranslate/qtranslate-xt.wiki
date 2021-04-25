@@ -1,4 +1,6 @@
-The [configuration](JSON-Configuration) key `js-exec` provides an opportunity to customize the java script on admin pages. Scripts defined via `js-exec` run after the qTranslateXT script and provide opportunity to integrate new functionalities. See below for conditional triggering with events.
+The [configuration](JSON-Configuration) key `js-exec` provides an opportunity to customize the Javascript functionalities on admin pages. Scripts defined via `js-exec` run after the qTranslate-XT script. See below for conditional triggering with events.
+
+Custom scripts can also be enqueued without using `js-exec`. In that case, it is advised to add a dependency to the `qtranslate-admin-js` handle.
 
 An object instance of class `qTranslateX` (`qTranslateConfig.js.qtx`) holds and maintain all Language Switching Buttons (LSB) and all multilingual fields hooked. When an LSB is pressed, the current content of the multilingual fields is stashed away into an internal storage, and the values for new language are fetched from internal storage and applied. You may supply a code to execute before and/or after the language switch is executed on each LSB click.
 
@@ -54,9 +56,11 @@ $(document).on('qtxLoadAdmin:post', function( event, qtx ) {
 });
 ```
 
-The page keys come from the `admin-config` entry in the i18n-config.json. Only the active keys for the page currently visited are passed, they could be several keys corresponding to different page selectors.
+This allows to regroup several page handlers in the same script, avoiding a too small granularity and benefit from the browser cache. The page keys come from the `admin-config` entry in the i18n-config.json. Only the active keys for the page currently visited are passed, they could be several keys corresponding to different page selectors.
 
 There must be some `pages` or `post_type` selector making the current page specific for the event to be fired. Entries without specific selector are irrelevant since they would apply to all pages.
+
+Note: though the custom scripts are executed after the main qTranslate script does not mean the `qtx` object is initialized yet. This happens before TinyMCE init or on page load, depending on the content of the page (type of editors) and the state of the Visual mode. Adding an event handler when the script is run should solve many issues of synchronization.
 
 More detailed examples:
 ### post
@@ -68,7 +72,6 @@ More detailed examples:
         "post.php": "",
         "post-new.php": ""
       },
-    // "js-exec" --> obsolete, remove this entry
 ```
 ```
 // JS handler for exec (ES5)
@@ -85,7 +88,6 @@ $(document).on('qtxLoadAdmin:post', function(event, qtx) {
       "pages": {
         "nav-menus.php": "action=edit|menu=\\d+|^$"
       },
-    // "js-exec" --> obsolete, remove this entry
 ```
 ```
 // JS handler for exec (with ES6 arrow function)
