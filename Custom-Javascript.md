@@ -43,11 +43,16 @@ All functions are defined in `qTranslateConfig.qtx` object and can be called lik
 
 ## Conditional triggering
 
-It could happen that code should only be executed for a given page defined in `admin-config.json` in relation to specific hooks (previously using `js-exec`, now deprecated).
+JS code usually runs in pair with an integration setup defined in `admin-config.json`. The JS code can be synched for the execution on a specific page.
 
 Events named `'qtxLoadAdmin:[page-key]'` are triggered from the core module on `document` when the page is loaded. The main `qtx` object is passed as parameter.
 
-Example of handler: `$(document).on('qtxLoadAdmin:post', function( event, qtx ) { /*...*/ } );`.
+Example of handler:
+```
+$(document).on('qtxLoadAdmin:post', function( event, qtx ) {
+  /* run integration code (with qtx) */
+});
+```
 
 The page keys come from the `admin-config` entry in the i18n-config.json. Only the active keys for the page currently visited are passed, they could be several keys corresponding to different page selectors.
 
