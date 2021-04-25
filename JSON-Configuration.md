@@ -14,29 +14,14 @@ The value of each item in “admin-config” is a page configuration identified 
 "<page-id>": {
   "pages": {
     "<pagenow-regex>": "<query-regex>",
-    ...
+     ...
   },
+  "preg_delimiter": "<char>",
   "anchors": {
-    "<anchor-id>": {
-      "where": "[before] [after] [first] [last]"
-    }
+    "<anchor-id>": ...
   },
   "forms": {
-    "<form-id>": {
-      "form": {
-        "id": "<form-id>",
-        "jquery": "<form-jquery>"
-      },
-      "fields": {
-        "<field-id>": {
-          "id": <string>=<field-id>,
-          "encode": "[input | display | byline]",
-          "jquery": "",
-        },
-        ...
-      }
-    },
-   ...
+    "<form-id>": ...
   }
 }
 ```
@@ -64,6 +49,7 @@ If ‘anchors’ is omitted, then the first form in the first element of class �
 
 `forms`  
 An array of hash items, one per each HTML form, which have some input fields translatable. All translatable fields can be grouped by the form which they belong to. Display fields (non-input ML fields) may also be grouped the same way, but then “form” can be any HTML element, which contains a tree of other elements, some of which are multilingual. Each hash in `forms` may have the following keys:
+
 * `form` – a hash with one pair “key => value”, which defines a container. Key may be one of the following:
   * ‘id’ – then ‘value’ is the ‘id’ attribute of the container, it gets searched with `document.getElementById(value)`.
   * ‘jquery’ – the container is searched with [jQuery selector](https://api.jquery.com/category/selectors/) `$(value)`.
