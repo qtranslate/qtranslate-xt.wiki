@@ -28,57 +28,57 @@ The value of each item in “admin-config” is a page configuration identified 
 
 The value of each page configuration is a hash table with following keys:
 
-`pages`  
+### `pages`  
 Defines the pages, to which this configuration item is applicable. It consists of a hash of items in the form “page => query”, where
 * `page` is a regular expression, which is matched against WordPress global variable `$pagenow` with the operation `preg_match('!'.$page.'!', $_SERVER['QUERY_STRING'])`
 * `query` is a regular expression, which is matched against URL query string with the operation `preg_match('!'.$query.'!', $_SERVER['QUERY_STRING'])`.
 
 The array can have as many pairs “page => query” as desirable. A token is considered applicable to the current admin page if one of the pairs matches `$pagenow` and `$_SERVER['QUERY_STRING']`, otherwise the whole item is skipped for the current page.
 
-`preg_delimiter` (advanced)  
-Allows to override the default `!` character when it conflicts with the page or query regex.
+### `preg_delimiter`
+Usually not defined. Allows to override the default `!` character when it conflicts with the page or query regex.
 
-`anchors`  
-Consists of tokens to define where the sets of Language Switching Buttons (LSB) are placed on the page. The key of each token is an “id” of an HTML element, around which a set of LSB is placed. The value of token is an associative array with key ‘where’ pointed to a string with values
-* ‘before’ – LSB is placed as previous sibling of the HTML element
-* ‘after’ – LSB is placed as next sibling of the HTML element
-* ‘first’ – LSB is placed as first child of the HTML element
-* ‘last’ – LSB is placed as last child of the HTML element
+### `anchors`  
+Consists of tokens to define where the sets of Language Switching Buttons (LSB) are placed on the page. The key of each token is an `id` of an HTML element, around which a set of LSB is placed. The value of token is an associative array with key `where` pointed to a string with values:
+* `before` – LSB is placed as previous sibling of the HTML element
+* `after` – LSB is placed as next sibling of the HTML element
+* `first` – LSB is placed as first child of the HTML element
+* `last` – LSB is placed as last child of the HTML element
 
-If ‘anchors’ is omitted, then the first form in the first element of class ‘wrap’ is taken as an HTML element before which LSB set is placed. If form is not found this way, then the first form, which has a child element of class ‘wrap’ is taken.
+If `anchors` is omitted, then the first form in the first element of class `wrap` is taken as an HTML element before which LSB set is placed. If form is not found this way, then the first form, which has a child element of class `wrap` is taken.
 
-`forms`  
-An array of hash items, one per each HTML form, which have some input fields translatable. All translatable fields can be grouped by the form which they belong to. Display fields (non-input ML fields) may also be grouped the same way, but then “form” can be any HTML element, which contains a tree of other elements, some of which are multilingual. Each hash in `forms` may have the following keys:
+### `forms`
+An array of hash items, one per each HTML form, which have some input fields translatable. All translatable fields can be grouped by the form which they belong to. Display fields (non-input ML fields) may also be grouped the same way, but then `form` can be any HTML element, which contains a tree of other elements, some of which are multilingual. Each hash in `forms` may have the following keys:
 
 * `form` – a hash with one pair “key => value”, which defines a container. Key may be one of the following:
-  * ‘id’ – then ‘value’ is the ‘id’ attribute of the container, it gets searched with `document.getElementById(value)`.
-  * ‘jquery’ – the container is searched with [jQuery selector](https://api.jquery.com/category/selectors/) `$(value)`.
+  * `id` – then ‘value’ is the ‘id’ attribute of the container, it gets searched with `document.getElementById(value)`.
+  * `jquery` – the container is searched with [jQuery selector](https://api.jquery.com/category/selectors/) `$(value)`.
   * if there is no neither ‘id’ nor ‘jquery’, then the key of the token ‘form’ is interpreted as ‘id’.
 
 Once the container element is defined, the subsequent searches for input or display fields are done within this container element.
 
 * `fields` – an array of items describing the translatable fields within the form. One item may define a set of fields. Each item may have pairs of “key => value” with the following keys (listed in the priority order):
-  * ‘id’ – then ‘value’ is the ‘id’ attribute of the field, it gets searched with `document.getElementById(value)`.
-  * ‘jquery’ – the fields are searched with jQuery selector `$(value).` This is the most common way to define a field.
-  * if there is no neither ‘id’ nor ‘jquery’, then the key of this token is interpreted as ‘id’.
+  * `id` – then `value` is the `id` attribute of the field, it gets searched with `document.getElementById(value)`.
+  * `jquery` – the fields are searched with jQuery selector `$(value).` This is the most common way to define a field.
+  * if there is no neither `id` nor `jquery`, then the key of this token is interpreted as `id`.
 
   The search may be done within the container element(s) specified. By default, the container is an element defined by ‘form’, but sometimes more granulated containers are needed to uniquely define the set of fields. The alternative containers may be specified with one of the following keys:
-  * ‘container_id’ – defines one container, which gets searched with `document.getElementById(value)`.
-  * ‘container_class’ – defines a set of containers, which is returned by the search `document.getElementsByClassName(value)`.
-  * ‘container_jquery’ – defines a set of containers, which is returned by the jQuery selector `$(value)`.
+  * `container_id` – defines one container, which gets searched with `document.getElementById(value)`.
+  * `container_class` – defines a set of containers, which is returned by the search `document.getElementsByClassName(value)`.
+  * `container_jquery` – defines a set of containers, which is returned by the jQuery selector `$(value)`.
 
   Once the set of containers is defined the subsequent searches are done within each container.
 
   * `encode` – defines the type of the fields found by the above criteria. It may have one of the following values:
-    * ‘input’ – text input field, either of type ‘text’ or ‘textarea’. This the default and the most common case. If key ‘encode’ is not specified then the field is assumed to be a text input field, this is how it is in use in most of examples. You may also specify the type of multilingual encoding for an input field with one of the following values for ‘encode’ key:
-      * ‘`[`‘ – square bracket encoding like `[:en]text[:]`. This is the default encoding.
-      * ‘`{`‘ – swirly bracket encoding like `{:en}text{:}`.
-      * ‘`<`‘ – comment encoding, like `<--:en-->text<--:-->`.
+    * `input` – text input field, either of type `text` or `textarea`. This the default and the most common case. If key ‘encode’ is not specified then the field is assumed to be a text input field, this is how it is in use in most of examples. You may also specify the type of multilingual encoding for an input field with one of the following values for ‘encode’ key:
+      * `[` – square bracket encoding like `[:en]text[:]`. This is the default encoding.
+      * `{` – swirly bracket encoding like `{:en}text{:}`.
+      * `<` – comment encoding, like `<--:en-->text<--:-->`.
 
       Different types of encoding provide flexibility, as any of them sometimes is in a conflict with a 3rd-party code.
 
-    * ‘byline’ – a textarea, in which each line gets encoded with language tags separately from other lines. For example, field ‘woocommerce_tax_classes’ on page ‘/wp-admin/admin.php?wc-settings&tab=tax’ of plugin [WooCommerce](https://wordpress.org/plugins/woocommerce/ "Plugin WooCommerce") needs such encoding.
-    * ‘display’ – the field is not an input field, but rather any other HTML element, some nodes of which are multilingual values. The applicable nodes of such a field get translated according to the edit language chosen via Language Switching Buttons (LSB). This type of field does not need to know form, since it is not an input field, and ‘form’ key may be omitted on a token which defines ‘display’ type of fields only.
+    * `byline` – a textarea, in which each line gets encoded with language tags separately from other lines. For example, field ‘woocommerce_tax_classes’ on page ‘/wp-admin/admin.php?wc-settings&tab=tax’ of plugin [WooCommerce](https://wordpress.org/plugins/woocommerce/ "Plugin WooCommerce") needs such encoding.
+    * `display` – the field is not an input field, but rather any other HTML element, some nodes of which are multilingual values. The applicable nodes of such a field get translated according to the edit language chosen via Language Switching Buttons (LSB). This type of field does not need to know form, since it is not an input field, and `form` key may be omitted on a token which defines `display` type of fields only.
 
 All pairs are optional. Provide the minimum number of keys that defines the desirable fields uniquely within the page.
 
@@ -99,10 +99,10 @@ Deprecated:
 Array “front-config” works in a similar way as for configuration “admin-config” described above, with the following allowable keys:
 
 
-`pages`  
+### `pages`  
 Similar to the admin-config’s “pages”, except that the page and query are matched against `$_SERVER['REQUEST_URI']` and `$_SERVER['QUERY_STRING']` without language encoding.
 
-`filters`  
+### `filters`  
 Name of filters to enable. There are a few kinds of filters:
     *   “text” – multiligual text gets passed through a call to function `qtranxf_useCurrentLanguageIfNotFoundUseDefaultLanguage`.
     *   “term” – a taxonomy term name gets passed through a call to function `qtranxf_useTermLib`.
