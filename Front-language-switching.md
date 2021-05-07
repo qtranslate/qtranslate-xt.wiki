@@ -61,6 +61,10 @@ We understand that this is not a very user-friendly way to adjust the options, b
 
 Theme or other plugins CSS entries interfere. Adjust applicable CSS entries through a custom stylesheet.
 
+### How can I prevent lazy loading of the flags?
+
+The flags have a `qtranxs-flag` class. For example you can add this class to the exclusion filter in W3TC.
+
 ### How can I prevent URL of a custom menu item from being converted?
 
 URL of a custom menu item gets converted to a URL for active language according to option “URL Modification Mode”, unless query argument `'setlang=no'` is added to the URL typed in. For example, if URL of a menu item is http://example.com change it to `http://example.com?setlang=no`, or if it already has some query like this `http://example.com?arg=value`, then change it to `http://example.com?arg=value&setlang=no`. The additional query `'setlang=no'` is always removed when the item gets rendered on a web page, for example:
