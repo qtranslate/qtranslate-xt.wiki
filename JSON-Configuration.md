@@ -33,7 +33,7 @@ The value of each page configuration is a hash table with following keys:
 
 ### `pages`  
 Defines the pages, to which this configuration item is applicable. It consists of a hash of items in the form “page => query”, where
-* `page` is a regular expression, which is matched against WordPress global variable `$pagenow` with the operation `preg_match('!'.$page.'!', $_SERVER['QUERY_STRING'])`
+* `page` is a regular expression, which is matched against WordPress global variable `$pagenow` with the operation `preg_match('!'.$page.'!', $pagenow)`
 * `query` is a regular expression, which is matched against URL query string with the operation `preg_match('!'.$query.'!', $_SERVER['QUERY_STRING'])`.
 
 The array can have as many pairs “page => query” as desirable. A token is considered applicable to the current admin page if one of the pairs matches `$pagenow` and `$_SERVER['QUERY_STRING']`, otherwise the whole item is skipped for the current page.
