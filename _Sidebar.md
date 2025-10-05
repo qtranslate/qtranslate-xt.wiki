@@ -1,22 +1,23 @@
-## Setup
+## Introduction
 - [[Home]]
 - [[Startup Guide]]
-
-## Multi languages
 - [[Multilingual fields]]
 - [[Browser redirection]]
-- [[Front language switching]]
-- [[Plugin Translation]]
 
-## Integration
+## Configuration
+- [[Front language switching]]
 - [[Integration Guide]]
 - [[JSON Configuration]]
+
+## Developer
+- [[Developer interface]]
 - [[Custom Javascript]]
 - [[Javascript API]]
-  - [[Javascript Migration Guide]]
-- [[Developer interface]]
+- [[Javascript Migration Guide]]
+- [[Hooks Reference]]
 
 ## Support
 - [[FAQ]]
 - [[Troubleshooting]]
+- [[Plugin Translation]]
 - [[Migration Guide]]
