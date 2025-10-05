@@ -83,3 +83,12 @@ The legacy API (now from `qTranx.hooks` module) is bloated and confusing.
 
 (1) Custom hooks will be removed from API, now handled internally without replacement. It was triggered for `post` page but this API creates complications. Custom fields are confusing as they are globals for IDs but not for class selectors, though they are documented to be triggered from `post` page only. In fact they should be part of the `post` page config, but they are not linked to a form.  
 (2) Separator extracted from IDs or names should only be used for custom fields, but that functionality (poorly documented) is anyway broken as the names are HTML encoded... so no one should be using this...
+
+## Roadmap
+- 3.16.0 - introduce new API with no breaking change
+  - new `qTranx` module (entry point)
+  - new event handler based on [wordpress/hooks](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-hooks/)
+  - deprecate old JS qtx API
+- 4.0.0: breaking changes
+  - remove legacy JS qtx API and qtxLoadAdmin jQuery events
+  - remove all deprecated functions and filters
