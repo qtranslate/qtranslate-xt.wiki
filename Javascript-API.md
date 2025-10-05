@@ -5,7 +5,7 @@ Yes that's two "_hooks_" interfaces but they serve different purposes, one for q
 
 **Attention**! The legacy QTX API is supported with many functions **deprecated** in 3.16.0. They will be **removed** in 4.0.0.
 
-See also [[Javascript-API-Migration-guide]]
+See also [[Javascript-Migration-guide]]
 
 ## `qTranx` module
 
