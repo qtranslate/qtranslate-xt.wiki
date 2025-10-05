@@ -1,3 +1,5 @@
+_For frequent questions see also [[FAQ#browser-redirections]]._
+
 ## Canonical URL
 
 When a user comes to the site for the very first time (from an external link or by typing URL), the language is set to the one encoded in the URL used. If the URL does not have language information encoded in it, qTranslate-XT detects the language and may **redirect** the browser to a **canonical URL** for the language detected before processing a request, which is done to improve consistency and compatibility with other plugins.
