@@ -9,7 +9,7 @@ See more in [[Javascript API]] and [[Javascript Migration Guide]].
 
 Two main approaches:
 1. [i18n JSON configuration](JSON-Configuration): the key `js-exec` allows to execute the Javascript functionalities on admin pages. Scripts defined via `js-exec` run after the qTranslate-XT script.
-2. WordPress API: custom scripts can also be enqueued without using `js-exec`. In that case, add a script dependency to the `qtranslate-admin-main` handle to make sure your script load after qTranslate core.
+2. WordPress API: custom scripts can also be enqueued directly. In that case, add a script dependency to the `qtranslate-admin-main` handle to make sure your script load after qTranslate core.
 
 In any case **WordPress actions** are triggered from the core module on `document` when qTranslate core is loaded. Usually the main execution of your script will create hooks to such actions fired when LSB are ready to use or when the language is switched. To integrate your loader to such events see more in [Javascript API - WP hooks](https://github.com/qtranslate/qtranslate-xt/wiki/Javascript-API#wp-hooks). 
 
