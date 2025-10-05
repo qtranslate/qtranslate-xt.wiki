@@ -12,6 +12,7 @@
 - [[Integration Guide]]
 - [[JSON Configuration]]
 - [[Custom Javascript]]
+- [[Javascript API]]
 - [[Developer interface]]
 
 ## Support
