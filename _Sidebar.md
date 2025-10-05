@@ -2,7 +2,7 @@
 - [[Home]]
 - [[Startup Guide]]
 
-## Translations
+## Multi languages
 - [[Multilingual fields]]
 - [[Browser redirection]]
 - [[Front language switching]]
