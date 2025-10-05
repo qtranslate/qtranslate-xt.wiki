@@ -1,12 +1,15 @@
-**New API since 3.16.0**  
+# New API since 3.16.0  
 Designed to be modular around the new `qTranx` entry point with a `qTranx.hooks` sub-module for multi-lingual hooks.  
 New event handler based on WordPress action framework via `wp.hooks`. See [wordpress/hooks](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-hooks/).  
 Yes that's two "_hooks_" interfaces but they serve different purposes, one for qTranslate multi-lingual content and the other is for integration of events in WordPress.
 
 **Attention**! The legacy QTX API is supported with many functions **deprecated** in 3.16.0. They will be **removed** in 4.0.0.
 
+See also [[Javascript-API-Migration-guide]]
+
 ## `qTranx` module
 
+Technically it's bundled as ES module but it's simply a Javascript object when used externally.
 Sources located in [js/core](https://github.com/qtranslate/qtranslate-xt/tree/master/js/core) and bundled with Webpack to provide these interfaces:
 
 - `qTranx.config`
@@ -25,7 +28,7 @@ New module for multi-language functions to parse ML tokens
   - splitTokens
   - parseTokens
 
-## WP actions
+## WP hooks
 This replaces the `qtxLoadAdmin:<page>` events triggered with jQuery.
 
 **New WP actions** triggered by `qTranx.hooks`:
@@ -34,9 +37,15 @@ This replaces the `qtxLoadAdmin:<page>` events triggered with jQuery.
 - `qtranx.languageSwitchPre (langTo, langFrom)`: before a language switch
 
 Subscribers should register their action callbacks to `wp.hooks`. See [wordpress/hooks](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-hooks/).  
-Example: `wp.hooks.doAction('qtranx.load', 'my-org/my-plugin/my-function', my-callback-func)`. The second argument is just a string identifier so anonymous functions can also be removed.
+
+Example: `wp.hooks.doAction('qtranx.load', 'my-org/my-plugin/my-function', my-callback-func)`.  
+The second argument is just a string identifier so anonymous functions can also be removed.
 
 The new function `qTranx.isPageActive('pageId')` can be used if multiple pages are loaded in the same script.
+
+### User example
+
+A complete example with WP actions and `qTranx` API usage can be found in the internal ACF module [js/acf](https://github.com/qtranslate/qtranslate-xt/tree/master/js/acf)
 
 ## Deprecations
 
