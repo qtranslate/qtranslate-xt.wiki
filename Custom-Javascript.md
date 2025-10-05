@@ -11,7 +11,7 @@ Two main approaches:
 1. [i18n JSON configuration](JSON-Configuration): the key `js-exec` allows to execute the Javascript functionalities on admin pages. Scripts defined via `js-exec` run after the qTranslate-XT script.
 2. WordPress API: custom scripts can also be enqueued without using `js-exec`. In that case, add a script dependency to the `qtranslate-admin-main` handle to make sure your script load after qTranslate core.
 
-**WordPress actions** are triggered from the core module on `document` when the page is loaded. Usually the main execution of your script will create hooks to such actions fired when LSB are ready to use or when the language is switched. To integrate your loader to such events see more in [Javascript API - WP hooks](https://github.com/qtranslate/qtranslate-xt/wiki/Javascript-API#wp-hooks). 
+In any case **WordPress actions** are triggered from the core module on `document` when qTranslate core is loaded. Usually the main execution of your script will create hooks to such actions fired when LSB are ready to use or when the language is switched. To integrate your loader to such events see more in [Javascript API - WP hooks](https://github.com/qtranslate/qtranslate-xt/wiki/Javascript-API#wp-hooks). 
 
 Note: though the custom scripts are executed after the main qTranslate script does not mean the `qTranx.hooks` is initialized yet. This happens before TinyMCE init or on page load, depending on the content of the page (type of editors) and the state of the Visual mode. Adding an event handler when the script is run should solve many issues of synchronization.
 
