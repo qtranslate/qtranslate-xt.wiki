@@ -1,10 +1,9 @@
 ## Introduction
 - [[Home]]
-- [[Startup Guide]]
 - [[Multilingual fields]]
-- [[Browser redirection]]
 
 ## Configuration
+- [[Startup Guide]]
 - [[Front language switching]]
 - [[Integration Guide]]
 - [[JSON Configuration]]
@@ -18,6 +17,7 @@
 
 ## Support
 - [[FAQ]]
+- [[Browser redirection]]
 - [[Troubleshooting]]
 - [[Plugin Translation]]
 - [[Migration Guide]]
