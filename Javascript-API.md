@@ -1,6 +1,7 @@
 **New API since 3.16.0**  
 Designed to be modular around the new `qTranx` entry point with a `qTranx.hooks` sub-module for multi-lingual hooks.  
-New event handler based on WordPress action framework via `wp.hooks`. See [wordpress/hooks](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-hooks/).
+New event handler based on WordPress action framework via `wp.hooks`. See [wordpress/hooks](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-hooks/).  
+Yes that's two "_hooks_" interfaces but they serve different purposes, one for qTranslate multi-lingual content and the other is for integration of events in WordPress.
 
 **Attention**! The legacy QTX API is supported with many functions **deprecated** in 3.16.0. They will be **removed** in 4.0.0.
 
