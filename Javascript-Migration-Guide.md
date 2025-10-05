@@ -1,5 +1,8 @@
 ### From legacy QTX object to API 3.16.0
 
+The legacy QTX API is mostly supported with many functions deprecated in 3.16.0. They will be **removed** in 4.0.0.  
+The transition to 3.16.0 *should be smooth* but here are the main steps to prepare for the next major release.
+
 1. Main module  
 The old `qTranslateX` objet becomes `qTranx.hooks`.  
 You can simply replace `var qtx = qTranslateConfig.js.get_qtx()` by `var qtx = qTranx.hooks`.  
