@@ -1,4 +1,5 @@
-New API since 3.16.0. Designed to be modular around the new `qTranx` entry point with a `qTranx.hooks` sub-module for multi-lingual hooks.  
+**New API since 3.16.0**  
+Designed to be modular around the new `qTranx` entry point with a `qTranx.hooks` sub-module for multi-lingual hooks.  
 New event handler based on WordPress action framework via `wp.hooks`. See [wordpress/hooks](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-hooks/).
 
 **Attention**! The legacy QTX API is supported with many functions **deprecated** in 3.16.0. They will be **removed** in 4.0.0.
@@ -12,7 +13,8 @@ Auto-generated doc might follow.
 
 - `qTranx.hooks`
 This module contains the functions to manipulate multi-lingual hooks such as content and display hooks.  
-This replaces the QTX object to handle the multi-language hooks and LSB (Language Switching Buttons) but its API is unchanged here except deprecations. 
+This replaces the QTX object to handle the multi-language hooks and LSB (Language Switching Buttons) but its API is unchanged here except deprecations.  
+[TODO] Complete documentation for hooks
 
 - `qTranx.ml`
 New module for multi-lang functions (#1435)
@@ -35,7 +37,7 @@ The new function `qTranx.isPageActive('pageId')` can be used if multiple pages a
 
 # Deprecations
 
-**Attention**! Many functions are deprecated in 3.16.0. They will be removed in 4.0.0.
+**Attention**! Many functions are deprecated in 3.16.0. They will be **removed** in 4.0.0.
 
 ### Without message
 DO NOT USE `qTranslateConfig` directly. It will be removed.
