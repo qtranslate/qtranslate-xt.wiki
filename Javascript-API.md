@@ -31,7 +31,7 @@ New module for multi-language functions to parse ML tokens
   - parseTokens
 
 ## WP hooks
-This replaces the `qtxLoadAdmin:<page>` events triggered with jQuery.
+This replaces the `qtxLoadAdmin:<page>` events triggered with jQuery and the complicated switch callbacks that were handled in QTX.
 
 **New WP actions** triggered by `qTranx.hooks`:
 - `qtranx.load`: when `qTranx.hooks` is ready to use for multi-language content
