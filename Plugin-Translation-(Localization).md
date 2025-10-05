@@ -12,6 +12,6 @@ To contribute using GitHub, you need to have a GitHub account and to setup a [Gi
 
 To start adding or updating translation files in your language using GitHub, there is a simple 3 steps process as described below:
 
-1. [[Fork qTranslate-XT]]
+1. [[Fork qTranslate-XT]] or download a `.po` file from the [lang folder](https://github.com/qtranslate/qtranslate-xt/tree/master/lang).
 2. [[Translate]]
-3. [[Submit Translation]]
+3. [[Submit Translation]] or attach your updated `.po`/`mo` files to a ticket if you struggle too much with github.
