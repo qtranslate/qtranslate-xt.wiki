@@ -1,5 +1,3 @@
-## Migration guide
-
 ### From legacy QTX object to API 3.16.0
 
 1. Main module  
