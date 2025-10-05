@@ -1,3 +1,5 @@
+**Page under construction**
+
 # PHP hooks
 
 ## Actions
@@ -39,8 +41,7 @@
 - qtranslate_url_set_language ($urlinfo, $lang, $url_mode)
 - qtranslate_widget_title ($title, $this)
 
-## Deprecated
-### Actions
+## Deprecated Actions
 - qtranslate_admin_css -> admin_enqueue_scripts
 - qtranslate_admin_loadConfig -> qtranslate_admin_load_config
 - qtranslate_editConfig -> qtranslate_edit_config
@@ -48,7 +49,7 @@
 - qtranslate_loadConfig -> qtranslate_load_config
 - qtranslate_saveConfig -> qtranslate_save_config
 
-### Filters
+## Deprecated Filters
 - i18n_admin_config -> qtranslate_admin_config
 - i18n_content_translation_not_available -> qtranslate_content_translation_not_available
 - i18n_front_config -> qtranslate_front_config
