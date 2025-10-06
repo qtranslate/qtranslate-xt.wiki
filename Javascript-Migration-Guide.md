@@ -14,8 +14,7 @@ Replace the JS events with callbacks on WP hook. See [[Javascript-API#wp-hooks]]
 To access the previous `qtx` object see point 1.
 
 3. Use new configuration  
-Do NOT use `qTranslateConfig`. Replace it with properties usage like `qTranx.config.xxx`.
-See also [#user-example](https://github.com/qtranslate/qtranslate-xt/wiki/Javascript-API#user-example)
+Do NOT use `qTranslateConfig`. Replace it with usage of `qTranx.config` properties.
 
 4. Fix deprecations  
 Check browser console and replace deprecated calls with the suggested ones. See below for a complete list.
@@ -33,6 +32,8 @@ Deprecate the `qtxLoadAdmin:<page>` events triggered with jQuery. No warning can
 
 ### With warnings
 The legacy API (now from `qTranx.hooks` module) is bloated and confusing. 
+- Deprecated by `qTranx.hooks`
+  - qTranslateConfig.js.get_qtx()
 - Deprecated by `addContentHook(s)/addDisplayHook(s)` that does the same job (e.g. with jQuery):
   - addContentHookC
   - addContentHookB
@@ -46,6 +47,12 @@ The legacy API (now from `qTranx.hooks` module) is bloated and confusing.
   - addDisplayHookById
   - addDisplayHooksByClass
   - addDisplayHooksByTagInClass
+- Deprecate the LSB events, replaced by WP actions:
+  - addLanguageSwitchListener
+  - addLanguageSwitchBeforeListener
+  - delLanguageSwitchBeforeListener
+  - addLanguageSwitchAfterListener
+  - delLanguageSwitchAfterListener
 - Deprecated by `config` object
   - getLanguages
   - getFlagLocation
@@ -55,14 +62,8 @@ The legacy API (now from `qTranx.hooks` module) is bloated and confusing.
   - copyContentFrom
   - toggleCopyFrom
   - onLoadLanguage
-- Deprecate the LSB events, replaced by WP actions:
-  - addLanguageSwitchListener
-  - addLanguageSwitchBeforeListener
-  - delLanguageSwitchBeforeListener
-  - addLanguageSwitchAfterListener
-  - delLanguageSwitchAfterListener
 
-(1) Custom hooks will be removed from API, now handled internally without replacement. It was triggered for `post` page but this API creates complications. Custom fields are confusing as they are globals for IDs but not for class selectors, though they are documented to be triggered from `post` page only. In fact they should be part of the `post` page config, but they are not linked to a form.  
+(1) Custom hooks will be removed from JS API, now handled internally without replacement. It was triggered for `post` page but this API creates complications. Custom fields are confusing as they are globals for IDs but not for class selectors, though they are documented to be triggered from `post` page only. In fact they should be part of the `post` page config, but they are not linked to a form.  
 (2) Separator extracted from IDs or names should only be used for custom fields, but that functionality (poorly documented) is anyway broken as the names are HTML encoded... so no one should be using this...
 
 ## Roadmap
