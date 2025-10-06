@@ -1,12 +1,11 @@
 ## New API 3.16.0
 
-The legacy QTX API is mostly supported with many functions deprecated in 3.16.0. They will be **removed** in 4.0.0.  
-Using 3.16.0 in legacy mode *should be smooth* but here are the main steps to prepare for the next major release.
+The legacy QTX API is supported but here are the main steps to prepare for the next major release.
 
 1. Main module  
 The old `qTranslateX` objet becomes `qTranx.hooks`.  
 You can simply replace `var qtx = qTranslateConfig.js.get_qtx()` by `var qtx = qTranx.hooks`.  
-But you should better use `qTranx` explicitly to better see all the API calls also for `qTranx.config` and `qTranx.ml`. The `hooks` module is the biggest one but the API will surely be extended in the future.
+But you should better use `qTranx` explicitly to better see all the API calls, also for `qTranx.config` and `qTranx.ml`. The `hooks` module is the biggest one but the API will be extended in the future.
 
 2. jQuery Events -> WP actions  
 Replace the JS events with callbacks on WP hook. See [[Javascript-API#wp-hooks]].  
@@ -31,28 +30,28 @@ DO NOT USE `qTranslateConfig` directly. It will be removed.
 Deprecate the `qtxLoadAdmin:<page>` events triggered with jQuery. No warning can be displayed though. See [new actions](https://github.com/qtranslate/qtranslate-xt/wiki/_new#new-wp-actions-framework).
 
 ### With warnings
-The legacy API (now from `qTranx.hooks` module) is bloated and confusing. 
+The legacy API is bloated and confusing. A big cleanup was much needed.
 - Deprecated by `qTranx.hooks`
   - qTranslateConfig.js.get_qtx()
 - Deprecated by `addContentHook(s)/addDisplayHook(s)` that does the same job (e.g. with jQuery):
-  - addContentHookC
   - addContentHookB
+  - addContentHookC
   - addContentHookId
-  - addContentHookByIdC
   - addContentHookByIdB
+  - addContentHookByIdC
   - addContentHookByIdName (2)
-  - addContentHooksByTagInClass 
   - addContentHooksByClass (2)
+  - addContentHooksByTagInClass 
   - addCustomContentHooks (1)
   - addDisplayHookById
   - addDisplayHooksByClass
   - addDisplayHooksByTagInClass
 - Deprecate the LSB events, replaced by WP actions:
   - addLanguageSwitchListener
-  - addLanguageSwitchBeforeListener
-  - delLanguageSwitchBeforeListener
   - addLanguageSwitchAfterListener
+  - addLanguageSwitchBeforeListener
   - delLanguageSwitchAfterListener
+  - delLanguageSwitchBeforeListener
 - Deprecated by `config` object
   - getLanguages
   - getFlagLocation
@@ -60,8 +59,8 @@ The legacy API (now from `qTranx.hooks` module) is bloated and confusing.
 - Deprecate callbacks that should be internal
   - clickSwitchLanguage
   - copyContentFrom
-  - toggleCopyFrom
   - onLoadLanguage
+  - toggleCopyFrom
 
 (1) Custom hooks will be removed from JS API, now handled internally without replacement. It was triggered for `post` page but this API creates complications. Custom fields are confusing as they are globals for IDs but not for class selectors, though they are documented to be triggered from `post` page only. In fact they should be part of the `post` page config, but they are not linked to a form.  
 (2) Separator extracted from IDs or names should only be used for custom fields, but that functionality (poorly documented) is anyway broken as the names are HTML encoded... so no one should be using this...
