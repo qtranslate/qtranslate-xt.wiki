@@ -12,7 +12,7 @@ See also [[Javascript-Migration-guide]]
 
 Technically it's bundled as ES module but it's simply a Javascript global object when used externally. We want this entry point to be unique and hold all of the API.
 
-The sources are located in [js/core](https://github.com/qtranslate/qtranslate-xt/tree/master/js/core) and bundled in the `dist` folder with webpack. It is possible to produce your own bundle locally with custom logging after changing JS code or even a developer build with a file watcher and breakpoints in raw source enabled. See [[Troubleshooting#debugging-javascript]]. You don't need to know webpack, it is very easy to use once you are familiar with `npm` and `package.json`. 
+The sources are located in [js/core](https://github.com/qtranslate/qtranslate-xt/tree/master/js/core) and bundled in the `dist` folder with webpack. It is possible to produce your own bundle locally with custom logging after changing JS code or even a developer build with a file watcher and breakpoints in raw source enabled. See [[Troubleshooting#debugging-javascript]]. You don't need to know webpack or `npm`, it is very easy to use once you are familiar with the setup and how to run the commands via `package.json`. 
 
 ### `qTranx.config`
 No one should use `qTranslateConfig` directly, it's produced from the PHP server and it's only meant for internal usage.  
