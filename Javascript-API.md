@@ -45,7 +45,7 @@ The second argument is just a string identifier so anonymous functions can also 
 
 *Note: the WP actions are string IDs intentionally lower-case as `qtranx.xxx` where `qtranx` is a pseudo-namespace for the WP hooks, unlike the `qTranx` ES module named with a JS camelCase convention. This also makes it easier to find the two different usages in the code.*
 
-The new function `qTranx.isPageActive('pageId')` can be used if multiple pages are loaded in the same script.
+The new function `qTranx.config.isPageActive('pageId')` can be used if multiple pages are loaded in the same script.
 
 ### User example
 
