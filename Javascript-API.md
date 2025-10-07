@@ -10,9 +10,9 @@ See also [[Javascript-Migration-guide]]
 
 ## `qTranx` module
 
-Technically it's bundled as ES module but it's simply a Javascript global object when used externally. We want this entry point to be unique and hold all of the API.
+Technically it's bundled as ES module but it's simply a Javascript global object when used externally. We want this entry point to be unique and hold all of the API. The sources are located in [js/core](https://github.com/qtranslate/qtranslate-xt/tree/master/js/core) and bundled in the `dist` folder with webpack.
 
-The sources are located in [js/core](https://github.com/qtranslate/qtranslate-xt/tree/master/js/core) and bundled in the `dist` folder with webpack. It is possible to produce your own bundle locally with custom logging after changing JS code or even a developer build with a file watcher and breakpoints in raw source enabled. See [[Troubleshooting#debugging-javascript]]. You don't need to know webpack or `npm`, it is very easy to use once you are familiar with the setup and how to run the commands via `package.json`. 
+For more advanced usage see [[Troubleshooting#debugging-javascript]].  It is possible to produce your own bundle locally with custom logging after changing JS code or even a developer build with a file watcher and breakpoints in plain source. You don't need to know webpack or `npm`, it is very easy to use once you are familiar with the setup and how to run the commands via `package.json`. 
 
 ### `qTranx.config`
 No one should use `qTranslateConfig` directly, it's produced from the PHP server and it's only meant for internal usage.  
@@ -20,12 +20,13 @@ The new `config` object is self-documented to provide a stable API independently
 Auto-generated doc might follow.
 
 ### `qTranx.hooks`
-This module contains the functions to manipulate multi-lingual hooks such as content and display hooks.  
-This replaces the QTX object to handle the multi-language hooks and LSB (Language Switching Buttons) but its API is unchanged here except deprecations.  
+This module contains the functions to manipulate multi-lingual (such as content & display hooks) and LSB (Language Switching Buttons).  
+This replaces the QTX object but its API is unchanged here except deprecations.  
 [TODO] Complete documentation for hooks. For now see [js/core/hooks/handler.js](https://github.com/qtranslate/qtranslate-xt/blob/master/js/core/hooks/handlers.js). Main functions:
   - addContentHook
   - addDisplayHook
   - getActiveLanguage
+  - ...
 
 ### `qTranx.ml`
 New module for multi-language functions to parse ML tokens
@@ -63,6 +64,6 @@ if (qTranx.config.isPageActive('another-post-type'))
 ```
 Example: [js/core/pages](https://github.com/qtranslate/qtranslate-xt/tree/master/js/core/pages)
 
-### Full user example
+## Full user example
 
 A complete example with WP actions and `qTranx` API usage can be found in the internal ACF module [js/acf](https://github.com/qtranslate/qtranslate-xt/tree/master/js/acf). See loader.js and switch.js.
